@@ -107,6 +107,9 @@ async function loadAdminNotices() {
           showToast(deleteError.message, 'error');
           return;
         }
+        if (window.recordAdminAudit) {
+          await window.recordAdminAudit('notice_deleted', 'notice', notice.id, { title: notice.title });
+        }
         await loadAdminNotices();
         showToast('Notice deleted.', 'success');
       });
@@ -138,6 +141,9 @@ function bindNoticeForm() {
     if (error) {
       showToast(error.message, 'error');
       return;
+    }
+    if (window.recordAdminAudit) {
+      await window.recordAdminAudit('notice_created', 'notice', null, { title: values.title, published: values.published });
     }
     form.reset();
     await loadAdminNotices();

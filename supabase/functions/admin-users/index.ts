@@ -121,6 +121,15 @@ Deno.serve(async (request) => {
       return response({ error: 'Invitation could not be assigned the selected role. No invitation was kept.' }, 500, headers);
     }
 
+    const { error: auditError } = await serviceClient.from('admin_audit_logs').insert({
+      actor_id: authData.user.id,
+      action: 'admin_invited',
+      resource_type: 'profile',
+      resource_id: data.user.id,
+      details: { role }
+    });
+    if (auditError) console.error('Admin invitation audit log failed:', auditError.message);
+
     return response({ invited: true, role }, 200, headers);
   }
 
@@ -149,6 +158,16 @@ Deno.serve(async (request) => {
       console.error('Student account removal failed:', error.message);
       return response({ error: 'Unable to remove the student account.' }, 500, headers);
     }
+
+    const { error: auditError } = await serviceClient.from('admin_audit_logs').insert({
+      actor_id: authData.user.id,
+      action: 'student_account_deleted',
+      resource_type: 'profile',
+      resource_id: userId,
+      details: {}
+    });
+    if (auditError) console.error('Student removal audit log failed:', auditError.message);
+
     return response({ deleted: true }, 200, headers);
   }
 

@@ -13,7 +13,21 @@ function getAuthHomeRedirect(welcomeType) {
 function getEmailConfirmationRedirect() {
   const redirect = new URL('/login.html', window.location.origin);
   redirect.searchParams.set('welcome', 'created');
+  const next = getStudentPostAuthRedirect('');
+  if (next) redirect.searchParams.set('next', next);
   return redirect.href;
+}
+
+function getStudentPostAuthRedirect(defaultPath) {
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next) return defaultPath;
+  try {
+    const destination = new URL(next, window.location.origin);
+    if (destination.origin !== window.location.origin || destination.pathname === '/login.html') return defaultPath;
+    return `${destination.pathname}${destination.search}${destination.hash}`;
+  } catch {
+    return defaultPath;
+  }
 }
 
 async function renderAuthContent() {
@@ -44,6 +58,12 @@ async function renderAuthContent() {
       const profile = await window.rnSupabaseUtils.getUserProfile();
       if (window.rnSupabaseUtils.isAdminRole(profile?.role)) {
         window.location.href = 'admin/dashboard.html';
+        return;
+      }
+
+      const postAuthRedirect = getStudentPostAuthRedirect('');
+      if (postAuthRedirect) {
+        window.location.assign(postAuthRedirect);
         return;
       }
 
@@ -212,7 +232,7 @@ async function handleStudentAuth(event) {
         return;
       }
       showToast('Account created successfully.', 'success');
-      window.location.assign('index.html?welcome=created');
+      window.location.assign(getStudentPostAuthRedirect('index.html?welcome=created'));
       return;
     }
 
@@ -231,7 +251,7 @@ async function handleStudentAuth(event) {
       window.location.href = 'admin/dashboard.html';
       return;
     }
-    window.location.assign('index.html?welcome=login');
+    window.location.assign(getStudentPostAuthRedirect('index.html?welcome=login'));
     return;
   } catch (error) {
     if (studentAuthMode === 'signup') {
@@ -279,7 +299,13 @@ async function signInWithGoogle(button) {
   button.disabled = true;
   button.innerText = 'Connecting to Google...';
   try {
-    const redirectTo = getAuthHomeRedirect('login');
+    let redirectTo = getAuthHomeRedirect('login');
+    const next = getStudentPostAuthRedirect('');
+    if (next) {
+      const oauthRedirect = new URL(redirectTo);
+      oauthRedirect.searchParams.set('next', next);
+      redirectTo = oauthRedirect.href;
+    }
     const { data, error } = await client.auth.signInWithOAuth({
       provider: 'google',
       options: {

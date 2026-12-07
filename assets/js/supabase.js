@@ -117,3 +117,11 @@ if (document.readyState === 'loading') {
 } else {
   initializeStudentNav();
 }
+
+if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.warn('PWA service worker registration failed:', error);
+    });
+  });
+}

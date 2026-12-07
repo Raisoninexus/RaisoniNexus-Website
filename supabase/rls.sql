@@ -133,16 +133,16 @@ WITH CHECK (public.is_admin());
 -- Storage buckets for app assets
 INSERT INTO storage.buckets (id, name, public)
 VALUES
-  ('resources', 'resources', true),
+  ('resources', 'resources', false),
   ('thumbnails', 'thumbnails', true),
   ('avatars', 'avatars', true),
   ('notices', 'notices', true)
 ON CONFLICT (id) DO NOTHING;
 
 DROP POLICY IF EXISTS "Public can read uploaded files" ON storage.objects;
-CREATE POLICY "Public can read uploaded files"
+CREATE POLICY "Public can read public app assets"
 ON storage.objects FOR SELECT
-USING (bucket_id IN ('resources', 'thumbnails', 'avatars', 'notices'));
+USING (bucket_id IN ('thumbnails', 'avatars', 'notices'));
 
 DROP POLICY IF EXISTS "Admins can upload files" ON storage.objects;
 CREATE POLICY "Admins can upload files"

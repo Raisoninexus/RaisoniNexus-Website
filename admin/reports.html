@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resource reports | Raisoni Nexus</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/themes.css" />
+    <link rel="stylesheet" href="../assets/css/responsive.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside class="admin-sidebar open">
+        <div class="admin-brand"><span class="brand-mark">RN</span><strong>Raisoni Nexus</strong></div>
+        <nav class="admin-nav">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="resources.html">Resources</a>
+          <a href="upload.html">Upload resource</a>
+          <a href="users.html">Students</a>
+          <a class="active" href="reports.html">Resource reports</a>
+          <a href="notices.html">Notices</a>
+          <a href="login.html">Log out</a>
+        </nav>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <div><button class="primary-btn admin-sidebar-toggle" type="button" aria-label="Open navigation">☰ Menu</button></div>
+          <div class="admin-page-heading">
+            <span class="dashboard-eyebrow">COMMUNITY / MODERATION</span>
+            <h1>Resource reports</h1>
+            <p>Review reports submitted for study resources and record the outcome.</p>
+          </div>
+        </div>
+        <section class="admin-panel admin-reports-panel">
+          <div class="admin-reports-toolbar">
+            <label for="resourceReportStatusFilter">Status</label>
+            <select id="resourceReportStatusFilter" class="select">
+              <option value="open" selected>Open</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="resolved">Resolved</option>
+              <option value="dismissed">Dismissed</option>
+              <option value="all">All reports</option>
+            </select>
+            <span id="resourceReportsRange" role="status" aria-live="polite">Loading reports...</span>
+            <button id="refreshResourceReports" class="secondary-btn" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Resource</th><th>Reason</th><th>Submitted</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="resourceReportsBody"><tr><td colspan="5">Loading reports...</td></tr></tbody>
+            </table>
+          </div>
+          <div id="resourceReportsPagination" class="admin-actions admin-reports-pagination"></div>
+        </section>
+      </main>
+    </div>
+    <script src="../assets/js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    <script src="../assets/js/supabase.js"></script>
+    <script src="../assets/js/admin.js"></script>
+  </body>
+</html>

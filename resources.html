@@ -11,12 +11,34 @@
     <main>
       <section class="page-header"><div class="container"><ul class="breadcrumbs"><li><a href="index.html">Home</a> / </li><li>Resources</li></ul><h1 class="section-title" style="margin-top:16px;">All academic resources</h1></div></section>
       <section class="section"><div class="container"><div class="filter-panel">
-        <input id="resourceSearch" class="input" type="search" placeholder="Search resource, subject, or tag" aria-label="Search resources" />
+        <input id="resourceSearch" class="input" type="search" placeholder="Search titles, subjects, branches..." aria-label="Search resources" />
         <select id="resourceBranchFilter" class="select" aria-label="Select branch"><option value="">All branches</option></select>
         <select id="resourceSemesterFilter" class="select" aria-label="Select semester"><option value="">All semesters</option></select>
+        <select id="resourceTypeFilter" class="select" aria-label="Select resource type">
+          <option value="">All types</option>
+          <option value="Notes">Notes</option>
+          <option value="PYQ">PYQs</option>
+          <option value="Question Bank">Question Banks</option>
+          <option value="Assignment">Assignments</option>
+          <option value="Lab Manual">Lab Manuals</option>
+          <option value="Syllabus">Syllabus</option>
+          <option value="Lecture Slides">Lecture Slides</option>
+          <option value="Reference Book">Reference Books</option>
+          <option value="Video">Videos</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="resourceUnitFilter" class="select" aria-label="Select unit"><option value="">All units</option></select>
+        <select id="resourceYearFilter" class="select" aria-label="Select academic year"><option value="">All academic years</option></select>
+        <select id="resourceSort" class="select" aria-label="Sort resources">
+          <option value="newest">Newest first</option>
+          <option value="popular">Most downloaded</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <label class="resource-date-filter"><span>Uploaded from</span><input id="resourceDateFrom" class="input" type="date" aria-label="Uploaded from date" /></label>
+        <label class="resource-date-filter"><span>Uploaded to</span><input id="resourceDateTo" class="input" type="date" aria-label="Uploaded to date" /></label>
         <button id="showBookmarkedResources" class="secondary-btn" type="button" aria-pressed="false">Saved by me</button>
         <button id="clearResourceFilters" class="secondary-btn" type="button" data-button-icon="clear">Clear filters</button>
-      </div><div class="resource-list"></div></div></section>
+      </div><p id="resourceResultCount" class="meta" role="status" aria-live="polite"></p><div class="resource-list"></div><button id="resourceLoadMore" class="secondary-btn" type="button" hidden>Load more</button></div></section>
     </main>
     <footer class="footer"><div class="container footer-grid"><div><h3>Raisoni Nexus</h3><p>Built by students, for students.</p></div><div><h4>Quick Links</h4><ul><li><a href="resources.html">Resources</a></li><li><a href="branches.html">Branches</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="notes.html">Notes</a></li><li><a href="pyq.html">PYQs</a></li><li><a href="question-bank.html">Question Bank</a></li><li><a href="notices.html">Notices</a></li></ul></div><div><h4>College info</h4><ul><li>GH Raisoni College of Engineering and Management</li><li>Wagholi, Pune</li><li>Email: contact@raisoninexus.in</li></ul></div></div><div class="container footer-bottom"><span>© 2026 Raisoni Nexus</span>    <span>Student learning ecosystem</span><a href="privacy.html">Privacy Policy</a></div></footer>
     <div class="toast-container"></div>

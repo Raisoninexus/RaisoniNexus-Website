@@ -1,0 +1,17 @@
+{
+  "name": "Raisoni Nexus",
+  "short_name": "Nexus",
+  "description": "Academic resources and study tools for Raisoni Nexus students",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

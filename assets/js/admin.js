@@ -9,14 +9,25 @@ const ADMIN_ROLE_LABELS = {
 };
 
 const ADMIN_PAGE_ACCESS = {
-  admin: ['dashboard.html', 'resources.html', 'upload.html', 'branches.html', 'semesters.html', 'subjects.html', 'users.html', 'notices.html', 'analytics.html', 'settings.html'],
+  admin: ['dashboard.html', 'resources.html', 'upload.html', 'branches.html', 'semesters.html', 'subjects.html', 'users.html', 'notices.html', 'analytics.html', 'settings.html', 'reports.html'],
   content_manager: ['dashboard.html', 'resources.html', 'upload.html', 'branches.html', 'semesters.html', 'subjects.html', 'notices.html', 'analytics.html'],
-  student_support: ['dashboard.html', 'users.html'],
+  student_support: ['dashboard.html', 'users.html', 'reports.html'],
   admin_readonly: ['dashboard.html', 'resources.html', 'upload.html', 'branches.html', 'semesters.html', 'subjects.html', 'users.html', 'notices.html', 'analytics.html', 'settings.html']
 };
 
 function isFullAdmin() {
   return currentAdminProfile?.role === 'admin';
+}
+
+async function recordAdminAudit(action, resourceType, resourceId, details = {}) {
+  if (!window.rnSupabaseClient || !currentAdminProfile) return;
+  const { error } = await window.rnSupabaseClient.rpc('record_admin_audit', {
+    p_action: action,
+    p_resource_type: resourceType,
+    p_resource_id: resourceId,
+    p_details: details
+  });
+  if (error) console.error('Admin audit log failed:', error.message);
 }
 
 function canSupportStudents() {
@@ -56,6 +67,7 @@ function initializeAdminChrome(profile) {
     'semesters.html': '🗓️',
     'subjects.html': '🧩',
     'users.html': '👥',
+    'reports.html': '🚩',
     'notices.html': '📣',
     'settings.html': '⚙️',
     'login.html': '↪'
@@ -98,6 +110,11 @@ function initializeAdminChrome(profile) {
       });
     }
   }
+
+  document.querySelectorAll('[data-admin-roles]').forEach((element) => {
+    const allowedRoles = element.dataset.adminRoles.split(',').map((role) => role.trim());
+    element.hidden = !allowedRoles.includes(profile.role);
+  });
 
   const topbar = document.querySelector('.admin-topbar');
   if (topbar && !topbar.querySelector('[data-theme-toggle]')) {
@@ -412,6 +429,8 @@ async function loadTaxonomyTables() {
             showToast(deleteError.message, 'error');
             return;
           }
+          const resourceType = config.table.slice(0, -1);
+          await recordAdminAudit(`${resourceType}_deleted`, resourceType, record.id, { name: record.name });
           await Promise.all([loadTaxonomyTables(), loadUploadOptions()]);
           showToast('Record deleted.', 'success');
         });
@@ -465,12 +484,15 @@ function bindTaxonomyForms() {
       event.preventDefault();
       const button = form.querySelector('[type="submit"]');
       button.disabled = true;
-      const { error } = await window.rnSupabaseClient.from(table).insert(values(new FormData(form)));
+      const recordValues = values(new FormData(form));
+      const { error } = await window.rnSupabaseClient.from(table).insert(recordValues);
       button.disabled = false;
       if (error) {
         showToast(error.message, 'error');
         return;
       }
+      const resourceType = table.slice(0, -1);
+      await recordAdminAudit(`${resourceType}_created`, resourceType, null, { name: recordValues.name });
       form.reset();
       await Promise.all([loadTaxonomyTables(), loadUploadOptions()]);
       showToast(`${table.slice(0, -1)} saved.`, 'success');
@@ -672,6 +694,7 @@ async function importSubjectsCsv(file, status, button) {
       const batch = newRows.slice(index, index + 100);
       const { error } = await window.rnSupabaseClient.from('subjects').insert(batch);
       if (error) throw error;
+      await recordAdminAudit('subjects_imported', 'subject', null, { count: batch.length });
       inserted += batch.length;
     }
     await Promise.all([loadTaxonomyTables(), loadUploadOptions()]);
@@ -740,6 +763,14 @@ function bindResourceUpload() {
       showToast('Files must be 20 MB or smaller.', 'error');
       return;
     }
+    const contentTypeByExtension = {
+      pdf: 'application/pdf',
+      doc: 'application/msword',
+      docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      ppt: 'application/vnd.ms-powerpoint',
+      pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      zip: 'application/zip'
+    };
 
     const submitButton = form.querySelector('[type="submit"]');
     submitButton.disabled = true;
@@ -750,7 +781,7 @@ function bindResourceUpload() {
       objectPath = `${crypto.randomUUID()}/${safeFileName}`;
       const { error: uploadError } = await client.storage.from('resources').upload(objectPath, file, {
         cacheControl: '3600',
-        contentType: file.type || 'application/octet-stream',
+        contentType: contentTypeByExtension[extension],
         upsert: false
       });
       if (uploadError) throw uploadError;
@@ -764,6 +795,7 @@ function bindResourceUpload() {
         subject_id: subjectByBranch[branchId].id,
         resource_type: formData.get('resource_type'),
         academic_year: String(formData.get('academic_year') || '').trim() || null,
+        unit: String(formData.get('unit') || '').trim() || null,
         file_url: objectPath,
         file_name: file.name,
         file_type: file.name.split('.').pop()?.toUpperCase() || 'FILE',
@@ -774,6 +806,11 @@ function bindResourceUpload() {
       }));
       const { error: insertError } = await client.from('resources').insert(resources);
       if (insertError) throw insertError;
+      await recordAdminAudit('resources_uploaded', 'resource', null, {
+        count: resources.length,
+        title: resources[0].title,
+        status: resources[0].status
+      });
 
       showToast('Resource uploaded successfully.', 'success');
       form.reset();
@@ -865,6 +902,7 @@ async function loadAdminResources() {
           showToast(updateError.message, 'error');
           return;
         }
+        await recordAdminAudit(status === 'published' ? 'resource_published' : 'resource_unpublished', 'resource', resource.id, { title: resource.title });
         await loadAdminResources();
         showToast(`Resource ${status === 'published' ? 'published' : 'unpublished'}.`, 'success');
       });
@@ -879,6 +917,7 @@ async function loadAdminResources() {
           showToast(deleteError.message, 'error');
           return;
         }
+        await recordAdminAudit('resource_deleted', 'resource', resource.id, { title: resource.title });
         await loadAdminResources();
         showToast('Resource deleted.', 'success');
       });
@@ -1456,6 +1495,136 @@ async function loadMaterialRequests() {
   });
 }
 
+let resourceReportsPage = 0;
+let resourceReportsRequestId = 0;
+const RESOURCE_REPORTS_PAGE_SIZE = 25;
+
+async function loadResourceReports() {
+  const body = document.getElementById('resourceReportsBody');
+  if (!body) return;
+  const requestId = ++resourceReportsRequestId;
+  const statusFilter = document.getElementById('resourceReportStatusFilter')?.value || 'open';
+  const range = document.getElementById('resourceReportsRange');
+  const pagination = document.getElementById('resourceReportsPagination');
+  body.replaceChildren();
+  setAdminTableMessage(body, 'Loading reports...', 5);
+
+  let query = window.rnSupabaseClient
+    .from('resource_reports')
+    .select('id, resource_id, reason, status, created_at, resources(title)', { count: 'exact' });
+  if (statusFilter !== 'all') query = query.eq('status', statusFilter);
+  const { data, error, count } = await query
+    .order('created_at', { ascending: false })
+    .range(resourceReportsPage * RESOURCE_REPORTS_PAGE_SIZE, (resourceReportsPage + 1) * RESOURCE_REPORTS_PAGE_SIZE - 1);
+  if (requestId !== resourceReportsRequestId) return;
+
+  if (error) {
+    const message = ['42P01', 'PGRST205'].includes(error.code)
+      ? 'Report inbox is not available yet. Apply supabase/migrations/202612070003_platform_features.sql.'
+      : 'Unable to load resource reports. Check the report table and access policies.';
+    setAdminTableMessage(body, message, 5);
+    if (range) range.textContent = 'Reports unavailable';
+    if (pagination) pagination.replaceChildren();
+    console.error('Resource reports fetch failed:', { code: error.code, message: error.message });
+    return;
+  }
+
+  const reports = data || [];
+  if (range) {
+    const first = count ? resourceReportsPage * RESOURCE_REPORTS_PAGE_SIZE + 1 : 0;
+    const last = Math.min((resourceReportsPage + 1) * RESOURCE_REPORTS_PAGE_SIZE, count || 0);
+    range.textContent = `${first}-${last} of ${count || 0} reports`;
+  }
+  if (!reports.length) {
+    setAdminTableMessage(body, 'No reports match this status.', 5);
+  } else {
+    body.replaceChildren();
+    reports.forEach((report) => {
+      const row = document.createElement('tr');
+      const resourceCell = document.createElement('td');
+      const title = document.createElement('strong');
+      title.textContent = report.resources?.title || 'Resource unavailable';
+      const id = document.createElement('small');
+      id.textContent = report.resource_id;
+      resourceCell.append(title, document.createElement('br'), id);
+      row.appendChild(resourceCell);
+      appendAdminCell(row, report.reason);
+      appendAdminCell(row, new Date(report.created_at).toLocaleString());
+
+      const currentStatus = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = `status-badge ${report.status === 'resolved' || report.status === 'dismissed' ? 'status-published' : report.status === 'reviewing' ? 'status-in-progress' : 'status-draft'}`;
+      badge.textContent = report.status;
+      currentStatus.appendChild(badge);
+      row.appendChild(currentStatus);
+
+      const actions = document.createElement('td');
+      const nextStatus = document.createElement('select');
+      nextStatus.className = 'select';
+      nextStatus.setAttribute('aria-label', `Update report status for ${report.resources?.title || report.resource_id}`);
+      ['open', 'reviewing', 'resolved', 'dismissed'].forEach((status) => {
+        nextStatus.add(new Option(status, status));
+      });
+      nextStatus.value = report.status;
+      const save = document.createElement('button');
+      save.className = 'secondary-btn';
+      save.type = 'button';
+      save.textContent = 'Save status';
+      save.addEventListener('click', async () => {
+        const status = nextStatus.value;
+        if (status === report.status) return;
+        save.disabled = true;
+        const update = {
+          status,
+          resolved_at: ['resolved', 'dismissed'].includes(status) ? new Date().toISOString() : null
+        };
+        const { error: updateError } = await window.rnSupabaseClient
+          .from('resource_reports')
+          .update(update)
+          .eq('id', report.id);
+        save.disabled = false;
+        if (updateError) {
+          showToast('Unable to update this report.', 'error');
+          console.error('Resource report update failed:', { code: updateError.code, message: updateError.message });
+          return;
+        }
+        await recordAdminAudit('resource_report_status_changed', 'resource_report', report.id, { status });
+        showToast('Report status updated.', 'success');
+        await loadResourceReports();
+      });
+      actions.append(nextStatus, save);
+      row.appendChild(actions);
+      body.appendChild(row);
+    });
+  }
+
+  if (pagination) {
+    pagination.replaceChildren();
+    const pageCount = Math.ceil((count || 0) / RESOURCE_REPORTS_PAGE_SIZE);
+    if (pageCount > 1) {
+      const previous = document.createElement('button');
+      previous.className = 'secondary-btn';
+      previous.type = 'button';
+      previous.textContent = 'Previous';
+      previous.disabled = resourceReportsPage <= 0;
+      previous.addEventListener('click', () => {
+        resourceReportsPage -= 1;
+        loadResourceReports();
+      });
+      const next = document.createElement('button');
+      next.className = 'secondary-btn';
+      next.type = 'button';
+      next.textContent = 'Next';
+      next.disabled = resourceReportsPage >= pageCount - 1;
+      next.addEventListener('click', () => {
+        resourceReportsPage += 1;
+        loadResourceReports();
+      });
+      pagination.append(previous, next);
+    }
+  }
+}
+
 function downloadCsv(fileName, rows) {
   const csv = rows.map((line) => line.map((value) => `"${String(value || '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -1623,10 +1792,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       loadAdminUsers(),
       loadRecentUploads(),
       loadMaterialRequests(),
+      loadResourceReports(),
       loadTaxonomyTables(),
       loadAdminAnalytics()
     ]);
     document.getElementById('refreshMaterialRequests')?.addEventListener('click', loadMaterialRequests);
+    document.getElementById('refreshResourceReports')?.addEventListener('click', loadResourceReports);
+    document.getElementById('resourceReportStatusFilter')?.addEventListener('change', () => {
+      resourceReportsPage = 0;
+      loadResourceReports();
+    });
     window.setInterval(loadMaterialRequests, 60_000);
     bindTaxonomyForms();
     bindSubjectCsvImport();

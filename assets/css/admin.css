@@ -133,6 +133,16 @@
 .dashboard-panel .list-item { border-radius: 0; border-bottom: 1px solid rgba(34,63,57,0.1); padding: 14px 2px; }
 .dashboard-panel .list-item:last-child { border-bottom: 0; }
 .dashboard-request-overflow { margin: 0; padding: 8px 0; color: #52636a; font-size: 0.84rem; }
+.admin-reports-panel { overflow: hidden; }
+.admin-reports-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+.admin-reports-toolbar label { font-weight: 700; }
+.admin-reports-toolbar .select { width: auto; min-width: 180px; }
+.admin-reports-toolbar [role="status"] { margin-left: auto; color: #65747b; font-size: 0.88rem; }
+.admin-reports-panel td strong,.admin-reports-panel td small { display: inline-block; overflow-wrap: anywhere; }
+.admin-reports-panel td small { margin-top: 4px; color: #65747b; }
+.admin-reports-panel td .select { min-width: 130px; }
+.admin-reports-panel td .secondary-btn { margin-top: 6px; }
+.admin-reports-pagination { justify-content: flex-end; margin-top: 16px; }
 .admin-body .status-in-progress { background: rgba(36,116,184,0.12); color: #185a91; }
 .dashboard-actions-panel { background: linear-gradient(150deg, #ffffff 5%, #eef8f5 100%); }
 .dashboard-action-list { display: grid; }

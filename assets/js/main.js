@@ -98,7 +98,35 @@ async function showStudentWelcome() {
   window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+async function redirectAfterStudentAuth() {
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next) return false;
+  let destination;
+  try {
+    destination = new URL(next, window.location.origin);
+  } catch {
+    return false;
+  }
+  if (destination.origin !== window.location.origin || destination.pathname === '/login.html') return false;
+
+  try {
+    const session = await window.rnSupabaseUtils.getCurrentUserSession();
+    if (!session) return false;
+    const profile = await window.rnSupabaseUtils.getUserProfile();
+    const target = window.rnSupabaseUtils.isAdminRole(profile?.role)
+      ? '/admin/dashboard.html'
+      : `${destination.pathname}${destination.search}${destination.hash}`;
+    window.location.assign(target);
+    return true;
+  } catch (error) {
+    console.error('Post-authentication redirect failed:', error);
+    showToast('Sign-in completed, but the requested page could not be opened.', 'error');
+    return false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (await redirectAfterStudentAuth()) return;
   decorateButtonIcons(document);
   showStudentWelcome();
   document.querySelector('.nav-actions a[href="admin/login.html"]')?.remove();
@@ -185,19 +213,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.querySelectorAll('.download-btn, .action-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      const label = button.dataset.label || 'Resource';
-      showToast(`${label} downloaded successfully`, 'success');
-    });
-  });
-
-  document.querySelectorAll('.bookmark-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      const resource = button.dataset.resource || 'resource';
-      const saved = button.classList.toggle('saved');
-      button.textContent = saved ? '★ Saved' : '☆ Save';
-      showToast(saved ? `${resource} saved` : `${resource} removed from saved resources`, saved ? 'success' : 'error');
-    });
-  });
 });

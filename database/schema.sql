@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS public.resources (
   subject_id UUID REFERENCES public.subjects(id),
   resource_type TEXT NOT NULL DEFAULT 'Notes',
   academic_year TEXT,
+  unit TEXT,
   file_url TEXT,
   file_name TEXT,
   file_type TEXT,
@@ -203,6 +204,8 @@ CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 CREATE INDEX IF NOT EXISTS idx_resources_branch ON public.resources(branch_id);
 CREATE INDEX IF NOT EXISTS idx_resources_semester ON public.resources(semester_id);
 CREATE INDEX IF NOT EXISTS idx_resources_subject ON public.resources(subject_id);
+CREATE INDEX IF NOT EXISTS idx_resources_unit ON public.resources(unit);
+CREATE INDEX IF NOT EXISTS idx_resources_academic_year ON public.resources(academic_year);
 CREATE INDEX IF NOT EXISTS idx_resources_status ON public.resources(status);
 CREATE INDEX IF NOT EXISTS idx_notices_published ON public.notices(published);
 CREATE INDEX IF NOT EXISTS idx_material_requests_created ON public.material_requests(created_at DESC);

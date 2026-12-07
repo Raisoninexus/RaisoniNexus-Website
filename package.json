@@ -1,0 +1,9 @@
+{
+  "name": "raisoni-nexus-website",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test scripts/test-resource-filters.test.mjs && node scripts/test-static.mjs",
+    "check": "node scripts/test-static.mjs"
+  }
+}
