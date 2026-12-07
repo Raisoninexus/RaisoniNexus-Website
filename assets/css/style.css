@@ -1314,9 +1314,23 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
   right: 22px;
   bottom: 22px;
   z-index: 1000;
-  display: grid;
-  justify-items: end;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  width: min(420px, calc(100vw - 32px));
   gap: 10px;
+}
+.nexus-ai .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
 }
 .nexus-ai-launcher {
   display: inline-flex;
@@ -1334,8 +1348,11 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
 }
 .nexus-ai-launcher span:first-child { color: #d7f56a; }
 .nexus-ai-panel {
-  width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(560px, calc(100dvh - 180px));
+  min-height: 0;
   overflow: hidden;
   border: 1px solid rgba(32, 35, 53, 0.14);
   border-radius: 22px;
@@ -1346,6 +1363,7 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
 .nexus-ai-panel[hidden] { display: none; }
 .nexus-ai-panel header {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   min-height: 58px;
@@ -1356,7 +1374,9 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
 .nexus-ai-panel header div span { color: #7168f0; }
 .nexus-ai-toolbar {
   display: grid;
+  flex: 0 0 auto;
   grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
   gap: 6px;
   min-height: 48px;
   border-bottom: 1px solid rgba(32, 35, 53, 0.1);
@@ -1364,6 +1384,7 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
 }
 .nexus-ai-toolbar .input {
   min-width: 0;
+  max-width: 100%;
   min-height: 34px;
   padding: 4px 8px;
   font-size: 0.75rem;
@@ -1390,7 +1411,8 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
   font-size: 1.35rem;
 }
 .nexus-ai-messages {
-  height: calc(100% - 180px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 14px;
 }
@@ -1423,6 +1445,7 @@ body.dark-mode:not(.admin-body) .mobile-toggle { color: #e8ecfa; }
 .nexus-ai-message.user .nexus-ai-copy { color: #fff; }
 .nexus-ai-form {
   display: grid;
+  flex: 0 0 auto;
   grid-template-columns: 1fr auto;
   gap: 8px;
   height: 74px;
@@ -1447,7 +1470,12 @@ body.dark-mode .nexus-ai-copy { color: #c5cbe0; }
   body:not(.admin-body) .nav-links a { padding-inline: 0.48rem; font-size: 0.82rem; }
 }
 @media (max-width: 480px) {
-  .nexus-ai-panel { width: min(380px, calc(100vw - 48px)); }
+  .nexus-ai {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+  }
 }
 @media (max-width: 1200px) and (min-width: 961px) {
   body:not(.admin-body) .navbar { gap: 8px; }
