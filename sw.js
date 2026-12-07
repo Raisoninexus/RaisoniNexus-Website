@@ -1,4 +1,4 @@
-const CACHE_NAME = 'raisoni-nexus-v2';
+const CACHE_NAME = 'raisoni-nexus-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
