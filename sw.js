@@ -1,4 +1,4 @@
-const CACHE_NAME = 'raisoni-nexus-v3';
+const CACHE_NAME = 'raisoni-nexus-v4';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   '/branches.html',
   '/search.html',
   '/login.html',
+  '/profile.html',
   '/manifest.webmanifest',
   '/assets/css/style.css',
   '/assets/css/themes.css',
@@ -14,6 +15,7 @@ const APP_SHELL = [
   '/assets/js/supabase.js',
   '/assets/js/theme.js',
   '/assets/js/main.js',
+  '/assets/js/profile.js',
   '/assets/js/resources.js'
 ];
 

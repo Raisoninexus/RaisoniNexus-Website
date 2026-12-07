@@ -1,4 +1,13 @@
 const BUTTON_ICON_PATHS = {
+  home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  library: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z',
+  notes: 'M8 3h8l5 5v13H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm8 0v5h5M9 13h7m-7 4h7',
+  question: 'M9.1 9a3 3 0 1 1 5.8 1c-.8 1.6-2.9 1.8-2.9 4m0 4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z',
+  assignment: 'M8 4h8m-7 4h6m-6 4h8m-8 4h5M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z',
+  flask: 'M9 3h6m-5 0v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 16h10',
+  search: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16m6 14 4 4',
+  info: 'M12 11v5m0-8h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+  mail: 'M3 5h18v14H3z m0 1 9 7 9-7',
   preview: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12',
   download: 'M12 3v12m0 0 5-5m-5 5-5-5M5 21h14',
   explore: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16m6 14 4 4',
@@ -69,6 +78,43 @@ window.RNButtonIcons = {
   decorate: decorateButtonIcons
 };
 
+const NAV_ICON_BY_PAGE = {
+  'index.html': 'home',
+  'branches.html': 'branches',
+  'resources.html': 'library',
+  'pyq.html': 'notes',
+  'notes.html': 'notes',
+  'question-bank.html': 'question',
+  'assignments.html': 'assignment',
+  'lab-manuals.html': 'flask',
+  'syllabus.html': 'library',
+  'notices.html': 'info',
+  'semester.html': 'assignment',
+  'subject.html': 'notes',
+  'branch.html': 'branches',
+  'search.html': 'search',
+  'about.html': 'info',
+  'contact.html': 'mail',
+  'privacy.html': 'info',
+  'profile.html': 'profile'
+};
+
+function decorateNavigationIcons() {
+  if (document.body.classList.contains('admin-body')) return;
+  document.querySelectorAll('.nav-links a[href]').forEach((link) => {
+    const page = new URL(link.href, window.location.href).pathname.split('/').pop();
+    const iconName = NAV_ICON_BY_PAGE[page];
+    if (!iconName) return;
+    const existing = link.querySelector('.nav-icon');
+    if (existing?.dataset.icon === iconName) return;
+    existing?.remove();
+    const icon = createButtonIcon(iconName);
+    if (!icon) return;
+    icon.classList.add('nav-icon');
+    link.prepend(icon);
+  });
+}
+
 async function showStudentWelcome() {
   const welcomeType = new URLSearchParams(window.location.search).get('welcome');
   if (welcomeType !== 'created' && welcomeType !== 'login') return;
@@ -128,6 +174,7 @@ async function redirectAfterStudentAuth() {
 document.addEventListener('DOMContentLoaded', async () => {
   if (await redirectAfterStudentAuth()) return;
   decorateButtonIcons(document);
+  decorateNavigationIcons();
   showStudentWelcome();
   document.querySelector('.nav-actions a[href="admin/login.html"]')?.remove();
 

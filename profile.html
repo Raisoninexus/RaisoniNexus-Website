@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/animations.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
+    <meta name="theme-color" content="#090b14" />
   </head>
   <body>
     <header class="topbar">
@@ -30,18 +31,92 @@
     </header>
     <main>
       <section class="section">
-        <div class="container">
-          <div class="form-panel">
-            <h1>Student Profile</h1>
-            <p data-profile-status aria-live="polite">Loading profile...</p>
-            <div class="form-grid" data-profile-details hidden>
-              <div class="full"><strong>Full name</strong><p data-profile-name></p></div>
-              <div class="full"><strong>Email</strong><p data-profile-email></p></div>
-              <div class="full"><strong>Branch</strong><p data-profile-branch></p></div>
-              <div class="full"><strong>Semester</strong><p data-profile-semester></p></div>
-              <section class="full"><h2>Saved resources</h2><p data-profile-bookmarks-status role="status" aria-live="polite">Loading saved resources...</p><div class="profile-resource-list" data-profile-bookmarks></div></section>
-              <section class="full"><h2>Recently viewed</h2><p data-profile-views-status role="status" aria-live="polite">Loading recent resources...</p><div class="profile-resource-list" data-profile-views></div></section>
-              <div class="full"><button class="secondary-btn" type="button" data-profile-logout data-button-icon="logout">Log out</button></div>
+        <div class="container profile-page">
+          <div class="profile-page-heading">
+            <span class="section-kicker">YOUR NEXUS / PROFILE</span>
+            <h1>Your space,<br /><span class="heading-serif">your pace.</span></h1>
+            <p data-profile-status aria-live="polite">Loading your personal space...</p>
+          </div>
+          <div data-profile-details hidden>
+            <section class="profile-hero-card" aria-label="Profile preview">
+              <div class="profile-orbit profile-orbit-one" aria-hidden="true"></div>
+              <div class="profile-orbit profile-orbit-two" aria-hidden="true"></div>
+              <div class="profile-avatar" data-profile-avatar aria-hidden="true">✦</div>
+              <div class="profile-identity">
+                <span class="profile-eyebrow">YOUR STUDENT PROFILE</span>
+                <h2 data-profile-name></h2>
+                <p data-profile-bio>Learning something new, one day at a time.</p>
+                <span class="profile-email" data-profile-email></span>
+              </div>
+              <div class="profile-campus-chip"><span>✦</span><div><strong data-profile-branch></strong><span data-profile-semester></span></div></div>
+            </section>
+
+            <div class="profile-dashboard-grid">
+              <section class="profile-settings-panel">
+                <div class="profile-section-heading">
+                  <span class="section-kicker">MAKE IT YOURS</span>
+                  <h2>Personalize your space</h2>
+                  <p>Choose how Raisoni Nexus looks and feels for you.</p>
+                </div>
+                <form class="profile-settings-form" data-profile-settings-form>
+                  <label for="profileDisplayName">Display name
+                    <input class="input" id="profileDisplayName" name="displayName" type="text" minlength="2" maxlength="60" autocomplete="name" required />
+                  </label>
+                  <label for="profileBio">A little about you
+                    <textarea class="textarea" id="profileBio" name="bio" rows="3" maxlength="160" placeholder="What are you learning lately?"></textarea>
+                    <span class="profile-field-hint">Up to 160 characters.</span>
+                  </label>
+                  <label for="profileAvatar">Profile mark
+                    <select class="select" id="profileAvatar" name="avatar">
+                      <option value="✦">Starlight ✦</option>
+                      <option value="🎓">Scholar 🎓</option>
+                      <option value="📚">Bookworm 📚</option>
+                      <option value="🪐">Orbit 🪐</option>
+                      <option value="⚡">Spark ⚡</option>
+                      <option value="🌱">Growth 🌱</option>
+                    </select>
+                  </label>
+                  <fieldset class="profile-choice-group">
+                    <legend>Accent palette</legend>
+                    <label class="profile-choice"><input type="radio" name="accent" value="violet" /><span class="accent-swatch accent-violet"></span>Violet</label>
+                    <label class="profile-choice"><input type="radio" name="accent" value="blue" /><span class="accent-swatch accent-blue"></span>Blue</label>
+                    <label class="profile-choice"><input type="radio" name="accent" value="mint" /><span class="accent-swatch accent-mint"></span>Mint</label>
+                    <label class="profile-choice"><input type="radio" name="accent" value="coral" /><span class="accent-swatch accent-coral"></span>Coral</label>
+                  </fieldset>
+                  <fieldset class="profile-choice-group">
+                    <legend>Appearance</legend>
+                    <label class="profile-choice"><input type="radio" name="theme" value="dark" />Midnight</label>
+                    <label class="profile-choice"><input type="radio" name="theme" value="light" />Daylight</label>
+                  </fieldset>
+                  <label class="profile-motion-choice"><input type="checkbox" name="reduceMotion" /> Reduce interface motion</label>
+                  <div class="profile-settings-actions">
+                    <button class="primary-btn" type="submit" data-button-icon="profile">Save my space</button>
+                    <button class="secondary-btn" type="button" data-profile-logout data-button-icon="logout">Log out</button>
+                  </div>
+                  <p class="profile-settings-status" data-profile-settings-status role="status" aria-live="polite"></p>
+                </form>
+              </section>
+
+              <aside class="profile-side-column">
+                <section class="profile-info-card">
+                  <span class="profile-eyebrow">YOUR CAMPUS</span>
+                  <h2>Made for your journey.</h2>
+                  <p>Your branch and semester help us bring the right learning resources closer.</p>
+                  <a class="secondary-btn" href="resources.html">Explore your library <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="profile-resource-section">
+                  <span class="section-kicker">ON YOUR READING LIST</span>
+                  <h2>Saved resources</h2>
+                  <p data-profile-bookmarks-status role="status" aria-live="polite">Loading saved resources...</p>
+                  <div class="profile-resource-list" data-profile-bookmarks></div>
+                </section>
+                <section class="profile-resource-section">
+                  <span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span>
+                  <h2>Recently viewed</h2>
+                  <p data-profile-views-status role="status" aria-live="polite">Loading recent resources...</p>
+                  <div class="profile-resource-list" data-profile-views></div>
+                </section>
+              </aside>
             </div>
           </div>
         </div>

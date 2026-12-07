@@ -98,7 +98,7 @@ function updateStudentNav(session) {
   document.querySelectorAll('.topbar a[href="login.html"], .topbar a[data-student-auth-link]').forEach((link) => {
     link.dataset.studentAuthLink = 'true';
     link.href = session ? 'profile.html' : 'login.html';
-    link.textContent = session ? 'Profile' : 'Login';
+    link.textContent = session ? 'My Space' : 'Sign in';
     link.dataset.buttonIcon = session ? 'profile' : 'login';
     window.RNButtonIcons?.decorate(link);
   });
