@@ -319,7 +319,12 @@ table.table{width:100%;border-collapse:collapse;font-size:.9rem}
   body{padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom))}
   .nx-search{display:none}.brand small{display:none}
   .hero{padding-top:20px}.hero-cta .btn{flex:1}
-  .strip{grid-template-columns:1fr 1fr}.strip a{border-right:0!important;border-top:1px solid var(--line)}.strip a:nth-child(-n+2){border-top:0}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip a{min-width:0;padding:14px 12px;border-right:0!important;border-top:1px solid var(--line);align-items:flex-start}
+  .strip a:nth-child(-n+2){grid-column:1/-1;align-items:center;border-top:0}
+  .strip a:nth-child(3),.strip a:nth-child(4){align-items:center}
+  .strip a:nth-child(5){grid-column:1/-1;align-items:center}
+  .strip strong{overflow-wrap:anywhere}.strip small{display:block;overflow-wrap:anywhere}
   .bento{grid-template-columns:repeat(2,1fr);gap:12px}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}.bento .tile.half{grid-column:span 1}
   .tile{min-height:140px;padding:16px}
   .g2,.g3,.g4,.form-row,.filters{grid-template-columns:1fr}
