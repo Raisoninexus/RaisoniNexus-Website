@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin sign in | Raisoni Nexus</title>
+<meta name="description" content="Raisoni Nexus — the student ecosystem for GH Raisoni College: study materials, community, projects, opportunities and events.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7047EB">
+<meta property="og:title" content="Admin sign in | Raisoni Nexus"><meta property="og:description" content="Raisoni Nexus — the student ecosystem for GH Raisoni College: study materials, community, projects, opportunities and events."><meta property="og:type" content="website"><meta property="og:site_name" content="Raisoni Nexus">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<script src="../assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/nexus.css">
+
+<link rel="stylesheet" href="../assets/css/nexus-admin.css">
+</head>
+<body class="admin-body admin-login-body" data-page="admin/login.html">
+<main class="admin-login-card">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><span class="brand-mark">RN</span><div><strong style="font-size:1.1rem">Raisoni Nexus</strong><div class="muted" style="font-size:.78rem;letter-spacing:.12em;font-weight:700">ADMIN WORKSPACE</div></div></div>
+  <h1 style="font-size:1.6rem;margin-bottom:6px">Admin sign in</h1>
+  <p class="muted" style="margin-bottom:20px">Secure access for college administrators. Student accounts cannot sign in here.</p>
+  <form id="adminLoginForm">
+    <div class="form-grid">
+      <div class="full"><label for="adminEmail">Admin email</label><input class="input" id="adminEmail" name="email" type="email" autocomplete="username" required></div>
+      <div class="full"><label for="adminPassword">Password</label><input class="input" id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="full"><button class="primary-btn" type="submit" style="width:100%;min-height:46px">Sign in to dashboard</button></div>
+      <div class="full" style="text-align:center"><a href="#" data-admin-reset>Forgot password?</a> · <a href="../index.html">Student site</a></div>
+    </div>
+  </form>
+</main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="../assets/js/supabase-config.js" defer></script>
+<script src="../assets/js/nx.js" defer></script>
+<script src="../assets/js/admin-auth.js" defer></script>
+
+</body>
+</html>

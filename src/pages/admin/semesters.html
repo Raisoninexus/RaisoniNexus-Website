@@ -1,0 +1,10 @@
+---
+title: Semesters
+active: semesters
+layout: admin
+body: admin-page-semesters
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">CONTENT / TAXONOMY</span><h1>Semesters</h1><p>Semester structure used to organise subjects and resources.</p></div></div>
+<div class="admin-panel"><h3>Add semester</h3><form id="semesterForm"><div class="form-grid"><div><label for="semesterName">Semester name</label><input class="input" id="semesterName" name="name" required /></div><div><label for="semesterNumber">Number</label><input class="input" id="semesterNumber" name="number" type="number" min="1" max="16" required /></div><div class="full"><button class="primary-btn" type="submit">Save semester</button></div></div></form></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Number</th><th>Actions</th></tr></thead><tbody id="adminSemestersBody"></tbody></table></div></div>

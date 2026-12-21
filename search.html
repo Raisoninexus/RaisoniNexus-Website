@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Search | Raisoni Nexus</title>
+<meta name="description" content="Search every study resource on Raisoni Nexus.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#7047EB">
+<meta property="og:title" content="Search | Raisoni Nexus"><meta property="og:description" content="Search every study resource on Raisoni Nexus."><meta property="og:type" content="website"><meta property="og:site_name" content="Raisoni Nexus">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<script src="assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="assets/css/nexus.css">
+<link rel="stylesheet" href="assets/css/nexus-pages.css">
+
+</head>
+<body class="" data-page="search.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nx-header">
+  <div class="container bar">
+    <a class="brand" href="index.html" aria-label="Raisoni Nexus home"><span class="brand-mark" aria-hidden="true">RN</span><span>Raisoni Nexus<small>Student Ecosystem</small></span></a>
+    <nav class="nx-nav" aria-label="Primary">
+      <a href="index.html" >Home</a>
+      <a href="resources.html" >Study Hub</a>
+      <a href="community.html" >Community</a>
+      <a href="projects.html" >Projects</a>
+      <a href="opportunities.html" >Opportunities</a>
+      <a href="events.html" >Events</a>
+    </nav>
+    <div class="nx-actions">
+      <form class="nx-search" role="search" action="search.html" method="get">
+        <svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-search"/></svg>
+        <input type="search" name="q" placeholder="Search anything…" aria-label="Search study materials" autocomplete="off" maxlength="80">
+      </form>
+      <a class="icon-btn" href="notifications.html" aria-label="Notifications" data-notify><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-bell"/></svg></a>
+      <span data-auth-slot><a class="btn btn-primary btn-sm" href="login.html">Sign in</a></span>
+      <button class="icon-btn nx-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nxDrawer" data-drawer-open><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="nxDrawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-scrim" data-drawer-close></div>
+  <div class="drawer-panel">
+    <div class="row row-between" style="margin-bottom:8px"><strong>Menu</strong><button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-x"/></svg></button></div>
+    <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
+    <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-grid"/></svg>My dashboard</a>
+    <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study Hub</a>
+    <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+    <a href="projects.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-folder"/></svg>Projects</a>
+    <a href="opportunities.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-briefcase"/></svg>Opportunities</a>
+    <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
+    <a href="search.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-search"/></svg>Search</a>
+    <a href="notifications.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-bell"/></svg>Notifications</a>
+    <hr class="divider">
+    <button class="btn btn-secondary" type="button" data-theme-toggle><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-moon"/></svg><span>Dark mode</span></button>
+    <span data-drawer-auth><a class="btn btn-primary" href="login.html">Sign in</a></span>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>/<span aria-current="page">Search</span></nav><h1>Search results</h1><p id="searchLead">Search notes, PYQs, question banks and more.</p></div></div>
+<div class="container section-tight" data-view="hub" data-type="" data-search="1"><div id="typeChips" hidden></div>
+<div class="hub-layout" id="hub">
+  <aside class="filter-panel card" aria-label="Filters">
+    <div class="row row-between"><strong>Filters</strong><button type="button" class="btn btn-ghost btn-sm" id="hubClear">Clear all</button></div>
+    <button type="button" class="btn btn-secondary btn-sm filter-toggle btn-block" id="hubToggle" aria-expanded="false" style="margin-top:10px"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sliders"/></svg>Show filters</button>
+    <div class="filter-body" id="hubFilters" data-collapsed="false" style="margin-top:14px">
+      <div class="field"><label class="label" for="fQ">Search</label><input class="input" id="fQ" type="search" placeholder="Subject, topic or title" maxlength="80" autocomplete="off"></div>
+      <div class="field" id="fTypeWrap"><label class="label" for="fType">Category</label><select class="select" id="fType"><option value="">All categories</option></select></div>
+      <div class="field"><label class="label" for="fBranch">Branch</label><select class="select" id="fBranch"><option value="">All branches</option></select></div>
+      <div class="field"><label class="label" for="fSem">Semester</label><select class="select" id="fSem"><option value="">All semesters</option></select></div>
+      <div class="field"><label class="label" for="fSub">Subject</label><select class="select" id="fSub"><option value="">All subjects</option></select></div>
+      <div class="field"><label class="label" for="fUnit">Unit</label><select class="select" id="fUnit"><option value="">All units</option></select></div>
+      <div class="field"><label class="label" for="fYear">Academic year</label><select class="select" id="fYear"><option value="">Any year</option></select></div>
+      <div class="field"><label class="label" for="fSort">Sort by</label><select class="select" id="fSort"><option value="newest">Newest first</option><option value="popular">Most downloaded</option><option value="title">Title A–Z</option></select></div>
+      <label class="check"><input type="checkbox" id="fSaved"> Saved only</label>
+    </div>
+  </aside>
+  <section aria-label="Results">
+    <div class="row row-between" style="margin-bottom:14px"><p class="res-count" id="hubCount" role="status" aria-live="polite" style="margin:0">Loading…</p></div>
+    <div class="res-grid" id="hubList"></div>
+    <div class="pager"><button type="button" class="btn btn-secondary" id="hubMore" hidden>Load more</button></div>
+    <p class="small muted center" style="margin-top:22px">Can't find what you need? <a href="contact.html#request">Request this material</a>.</p>
+  </section>
+</div>
+
+</div>
+</main>
+<footer class="nx-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">RN</span><span>Raisoni Nexus<small>Your Campus. Your Future.</small></span></a>
+        <p style="margin-top:14px;max-width:34ch;color:#9C9AC4">A student-built learning ecosystem for G.H. Raisoni College — study materials, community, projects, opportunities and events in one place.</p>
+        <div class="socials"><a href="https://www.instagram.com/raisoninexus/" target="_blank" rel="noopener noreferrer" aria-label="Raisoni Nexus on Instagram"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-instagram"/></svg></a><a href="mailto:contact@raisoninexus.in" aria-label="Email Raisoni Nexus"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></a></div>
+      </div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="resources.html">Study Hub</a></li><li><a href="community.html">Community</a></li><li><a href="projects.html">Projects</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="events.html">Events</a></li></ul></div>
+      <div><h4>Study materials</h4><ul>
+        <li><a href="notes.html">Notes</a></li><li><a href="pyq.html">PYQs</a></li><li><a href="question-bank.html">Question banks</a></li><li><a href="lab-manuals.html">Lab manuals</a></li><li><a href="branches.html">Browse by branch</a></li></ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="notices.html">Notices</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact &amp; support</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Raisoni Nexus. Built by students, for students.</span><span>G.H. Raisoni College of Engineering and Management, Wagholi, Pune</span></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Mobile">
+  <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
+  <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study</a>
+  <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+  <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
+  <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-user"/></svg>Me</a>
+</nav>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="assets/js/supabase-config.js" defer></script>
+<script src="assets/js/nx.js" defer></script>
+<script src="assets/js/nx-resources.js" defer></script>
+<script src="assets/js/study.js" defer></script>
+
+</body>
+</html>

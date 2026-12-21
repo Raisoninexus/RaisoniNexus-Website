@@ -1,0 +1,16 @@
+---
+title: Opportunities
+active: opportunities
+layout: admin
+body: admin-page-opportunities
+js: admin,admin-kit,admin-content
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">Community / Careers</span><h1>Opportunities</h1><p>Internships, competitions and jobs. Published items appear on the student Opportunities page.</p></div>
+  <div class="admin-page-actions"><button class="primary-btn" type="button" id="newItem" data-write>+ New opportunity</button></div>
+</div>
+<section class="admin-panel" data-kind="opportunities">
+  <div class="admin-toolbar" style="grid-template-columns:2fr 1fr"><input class="input" id="itemSearch" type="search" placeholder="Search opportunities" aria-label="Search opportunities"><select class="select" id="itemFilter" aria-label="Filter opportunities"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option><option value="upcoming">Open (deadline not passed)</option><option value="past">Closed</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Opportunity</th><th>Type</th><th>Deadline</th><th>Mode</th><th>Status</th><th>Actions</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+</section>

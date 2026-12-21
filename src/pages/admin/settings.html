@@ -1,0 +1,16 @@
+---
+title: Settings
+active: settings
+layout: admin
+body: admin-page-settings
+js: admin,admin-kit,admin-settings
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">ACCOUNT / SYSTEM</span><h1>Settings</h1><p>Account security and platform configuration.</p></div></div>
+<div class="form-panel"><h2>Change admin password</h2><p>Choose a new password with at least 8 characters.</p><form id="adminPasswordForm"><div class="form-grid"><div class="full"><label for="adminNewPassword">New password</label><input class="input" id="adminNewPassword" name="password" type="password" minlength="8" autocomplete="new-password" required /></div><div class="full"><label for="adminConfirmPassword">Confirm new password</label><input class="input" id="adminConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required /></div><div class="full"><button class="primary-btn" type="submit">Update password</button></div></div></form></div>
+
+<section class="admin-panel" data-admin-roles="admin,admin_readonly" id="categoriesPanel">
+  <div class="admin-panel-intro"><div><span class="dashboard-eyebrow">Study Hub</span><h2>Resource categories</h2><p>These types appear in the upload form and the Study Hub filters. Existing resources keep their type even if you remove it here.</p></div></div>
+  <div id="catList" class="list-stack" aria-live="polite"></div>
+  <form id="catForm" class="form-grid" style="margin-top:14px;grid-template-columns:1fr auto;align-items:end"><div><label for="catName">New category</label><input class="input" id="catName" maxlength="40" placeholder="e.g. Project Report" required></div><button class="primary-btn" type="submit" data-write>Add category</button></form>
+</section>

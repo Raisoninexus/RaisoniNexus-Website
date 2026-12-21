@@ -1,0 +1,20 @@
+---
+title: Moderation
+active: community
+layout: admin
+body: admin-page-community
+js: admin,admin-kit,admin-community
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">Community / Moderation</span><h1>Community moderation</h1><p>Approve student projects and hide discussions or replies that break the community guidelines. Hidden content is never deleted.</p></div>
+</div>
+<div class="range-tabs" id="modTabs" role="tablist" aria-label="Moderation queue" style="align-self:flex-start">
+  <button type="button" role="tab" data-tab="projects" aria-pressed="true">Projects <span class="badge" id="cntProjects"></span></button>
+  <button type="button" role="tab" data-tab="discussions" aria-pressed="false">Discussions</button>
+  <button type="button" role="tab" data-tab="replies" aria-pressed="false">Replies</button>
+</div>
+<section class="admin-panel">
+  <div class="admin-toolbar" style="grid-template-columns:1fr"><select class="select" id="modFilter" aria-label="Filter by status"></select></div>
+  <div class="table-wrap"><table><thead id="modHead"></thead><tbody id="modBody"></tbody></table></div>
+</section>

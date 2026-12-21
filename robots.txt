@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /settings.html
+Disallow: /notifications.html
+
+Sitemap: https://raisoninexus-website.vercel.app/sitemap.xml

@@ -1,0 +1,23 @@
+<div class="hub-layout" id="hub">
+  <aside class="filter-panel card" aria-label="Filters">
+    <div class="row row-between"><strong>Filters</strong><button type="button" class="btn btn-ghost btn-sm" id="hubClear">Clear all</button></div>
+    <button type="button" class="btn btn-secondary btn-sm filter-toggle btn-block" id="hubToggle" aria-expanded="false" style="margin-top:10px"><svg class="i" aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#i-sliders"/></svg>Show filters</button>
+    <div class="filter-body" id="hubFilters" data-collapsed="false" style="margin-top:14px">
+      <div class="field"><label class="label" for="fQ">Search</label><input class="input" id="fQ" type="search" placeholder="Subject, topic or title" maxlength="80" autocomplete="off"></div>
+      <div class="field" id="fTypeWrap"><label class="label" for="fType">Category</label><select class="select" id="fType"><option value="">All categories</option></select></div>
+      <div class="field"><label class="label" for="fBranch">Branch</label><select class="select" id="fBranch"><option value="">All branches</option></select></div>
+      <div class="field"><label class="label" for="fSem">Semester</label><select class="select" id="fSem"><option value="">All semesters</option></select></div>
+      <div class="field"><label class="label" for="fSub">Subject</label><select class="select" id="fSub"><option value="">All subjects</option></select></div>
+      <div class="field"><label class="label" for="fUnit">Unit</label><select class="select" id="fUnit"><option value="">All units</option></select></div>
+      <div class="field"><label class="label" for="fYear">Academic year</label><select class="select" id="fYear"><option value="">Any year</option></select></div>
+      <div class="field"><label class="label" for="fSort">Sort by</label><select class="select" id="fSort"><option value="newest">Newest first</option><option value="popular">Most downloaded</option><option value="title">Title A–Z</option></select></div>
+      <label class="check"><input type="checkbox" id="fSaved"> Saved only</label>
+    </div>
+  </aside>
+  <section aria-label="Results">
+    <div class="row row-between" style="margin-bottom:14px"><p class="res-count" id="hubCount" role="status" aria-live="polite" style="margin:0">Loading…</p></div>
+    <div class="res-grid" id="hubList"></div>
+    <div class="pager"><button type="button" class="btn btn-secondary" id="hubMore" hidden>Load more</button></div>
+    <p class="small muted center" style="margin-top:22px">Can't find what you need? <a href="{{root}}contact.html#request">Request this material</a>.</p>
+  </section>
+</div>

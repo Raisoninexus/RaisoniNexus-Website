@@ -1,0 +1,10 @@
+---
+title: Branches
+active: branches
+layout: admin
+body: admin-page-branches
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">CONTENT / TAXONOMY</span><h1>Branches</h1><p>Academic programmes shown across the Study Hub.</p></div></div>
+<div class="admin-panel"><h3>Add branch</h3><form id="branchForm"><div class="form-grid"><div><label for="branchName">Branch name</label><input class="input" id="branchName" name="name" required /></div><div><label for="branchShortName">Short name</label><input class="input" id="branchShortName" name="short_name" /></div><div class="full"><label for="branchDescription">Description</label><textarea class="textarea" id="branchDescription" name="description" rows="2"></textarea></div><div class="full"><button class="primary-btn" type="submit">Save branch</button></div></div></form></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Branch</th><th>Short Name</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminBranchesBody"></tbody></table></div></div>

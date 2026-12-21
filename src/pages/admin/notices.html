@@ -1,0 +1,10 @@
+---
+title: Announcements
+active: notices
+layout: admin
+body: admin-page-notices
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">COMMUNITY / COMMUNICATION</span><h1>Announcements</h1><p>Publish notices that appear on the homepage, dashboard and notices page.</p></div></div>
+<div class="admin-panel"><form id="noticeForm"><div class="form-grid"><div><label for="noticeTitle">Title</label><input class="input" id="noticeTitle" name="title" required /></div><div><label for="noticeCategory">Category</label><input class="input" id="noticeCategory" name="category" placeholder="Academic" /></div><div class="full"><label for="noticeDescription">Description</label><textarea class="textarea" id="noticeDescription" name="description" rows="3"></textarea></div><div><label for="noticePriority">Priority</label><select class="select" id="noticePriority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></div><div><label for="noticeExpiry">Expiry date</label><input class="input" id="noticeExpiry" name="expiry_date" type="date" /></div><div class="full"><label><input type="checkbox" name="published" /> Publish immediately</label></div><div class="full"><button class="primary-btn" type="submit">Save notice</button></div></div></form></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminNoticesBody"></tbody></table></div></div>

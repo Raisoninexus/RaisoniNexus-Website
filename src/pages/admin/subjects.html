@@ -1,0 +1,10 @@
+---
+title: Subjects
+active: subjects
+layout: admin
+body: admin-page-subjects
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">CONTENT / TAXONOMY</span><h1>Subjects</h1><p>Maintain subjects per branch and semester.</p></div></div>
+<div class="admin-panel"><h3>Add subject</h3><form id="subjectForm"><div class="form-grid"><div><label for="subjectName">Subject name</label><input class="input" id="subjectName" name="name" required /></div><div><label for="subjectCode">Subject code</label><input class="input" id="subjectCode" name="subject_code" /></div><div><label for="subjectBranch">Branch</label><select class="select" id="subjectBranch" name="branch_id" required><option value="">Choose branch</option></select></div><div><label for="subjectSemester">Semester</label><select class="select" id="subjectSemester" name="semester_id" required><option value="">Choose semester</option></select></div><div class="full"><label for="subjectDescription">Description</label><textarea class="textarea" id="subjectDescription" name="description" rows="2"></textarea></div><div class="full"><button class="primary-btn" type="submit">Save subject</button></div></div></form></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Code</th><th>Branch</th><th>Semester</th><th>Actions</th></tr></thead><tbody id="adminSubjectsBody"></tbody></table></div></div>

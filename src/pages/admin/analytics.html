@@ -1,0 +1,28 @@
+---
+title: Analytics
+active: analytics
+layout: admin
+body: admin-page-analytics
+js: nx-charts,admin,admin-kit,admin-analytics
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">Insights</span><h1>Analytics</h1><p>Sign-ups, downloads and views from recorded platform activity.</p></div>
+  <div class="admin-page-actions"><div class="range-tabs" id="anRange" role="group" aria-label="Date range"><button type="button" data-days="7" aria-pressed="false">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90" aria-pressed="false">90 days</button><button type="button" data-days="365" aria-pressed="false">1 year</button></div><button class="primary-btn" type="button" id="analyticsExportButton">Export CSV</button></div>
+</div>
+<div id="anState" role="status" aria-live="polite"></div>
+<div id="anBody">
+  <div class="admin-kpis">
+    <div class="kpi"><div class="kpi-head">New students</div><strong id="anNew">–</strong><small>In selected range</small></div>
+    <div class="kpi"><div class="kpi-head">Downloads</div><strong id="anDownloads">–</strong><small>In selected range</small></div>
+    <div class="kpi"><div class="kpi-head">Resource views</div><strong id="anViews">–</strong><small>Previews and detail views</small></div>
+    <div class="kpi"><div class="kpi-head">Active students</div><strong id="anActive">–</strong><small>Downloaded or viewed</small></div>
+    <div class="kpi"><div class="kpi-head">Event sign-ups</div><strong id="anRegs">–</strong><small>In selected range</small></div>
+  </div>
+  <div class="admin-grid-2">
+    <section class="admin-panel"><div class="dashboard-panel-heading"><h2>Student sign-ups</h2></div><div id="chReg"></div></section>
+    <section class="admin-panel"><div class="dashboard-panel-heading"><h2>Downloads and views</h2></div><div id="chDl"></div></section>
+    <section class="admin-panel"><div class="dashboard-panel-heading"><h2>Downloads by resource type</h2></div><div id="chType"></div></section>
+    <section class="admin-panel"><div class="dashboard-panel-heading"><h2>Top resources</h2></div><div id="anTop" class="rank-list"></div></section>
+  </div>
+</div>

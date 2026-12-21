@@ -1,0 +1,24 @@
+---
+title: Students
+active: users
+layout: admin
+body: admin-page-users
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading"><span class="dashboard-eyebrow">COMMUNITY / ACCESS</span><h1>Students &amp; access</h1><p>Review student accounts, verification, and admin access.</p></div><div class="admin-user-page-actions">
+            <button id="inviteAdminButton" class="secondary-btn" type="button" hidden>＋ Invite admin</button>
+            <button id="usersExportButton" class="primary-btn" type="button">Export CSV</button>
+          </div></div>
+<section class="admin-panel admin-users-panel">
+          <div class="admin-panel-intro">
+            <span class="dashboard-panel-icon" aria-hidden="true"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-users"/></svg></span>
+            <div><span class="dashboard-eyebrow">ACCOUNT DIRECTORY</span><h2>Accounts</h2><p>Verification details are read directly from Supabase Auth.</p></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Branch</th><th>Semester</th><th>Access</th><th>Status</th><th>Email verification</th><th>Sign-in method</th><th>Actions</th></tr></thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </div>
+        </section>

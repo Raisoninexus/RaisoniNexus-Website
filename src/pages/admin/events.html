@@ -1,0 +1,16 @@
+---
+title: Events
+active: events
+layout: admin
+body: admin-page-events
+js: admin,admin-kit,admin-content
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">Community / Programmes</span><h1>Events</h1><p>Create workshops, hackathons and seminars. Published events appear on the student Events page.</p></div>
+  <div class="admin-page-actions"><button class="primary-btn" type="button" id="newItem" data-write>+ New event</button></div>
+</div>
+<section class="admin-panel" data-kind="events">
+  <div class="admin-toolbar" style="grid-template-columns:2fr 1fr"><input class="input" id="itemSearch" type="search" placeholder="Search events" aria-label="Search events"><select class="select" id="itemFilter" aria-label="Filter events"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Event</th><th>Category</th><th>Starts</th><th>Sign-ups</th><th>Status</th><th>Actions</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+</section>

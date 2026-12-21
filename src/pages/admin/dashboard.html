@@ -1,0 +1,57 @@
+---
+title: Dashboard
+active: dashboard
+layout: admin
+body: admin-page-dashboard
+js: nx-charts,admin,admin-kit,admin-dashboard
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">Raisoni Nexus / Operations</span><h1>Operations overview</h1><p>Live platform numbers, read from your Supabase project. Nothing on this page is placeholder data.</p></div>
+  <div class="admin-page-actions"><a class="secondary-btn" href="analytics.html">Full analytics</a><a class="primary-btn" href="upload.html">+ Upload resource</a></div>
+</div>
+<div id="dashboardAlerts" class="dashboard-alerts" role="alert" aria-live="assertive" hidden></div>
+<div class="admin-kpis dashboard-metrics">
+  <div class="kpi"><div class="kpi-head"><span class="kpi-ico"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-book"/></svg></span>Total resources</div><strong data-admin-count>--</strong><small>In the resource library</small></div>
+  <div class="kpi"><div class="kpi-head"><span class="kpi-ico"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-download"/></svg></span>Total downloads</div><strong data-admin-count>--</strong><small>Recorded by students</small></div>
+  <div class="kpi"><div class="kpi-head"><span class="kpi-ico"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-users"/></svg></span>Total students</div><strong data-admin-count>--</strong><small>Registered profiles</small></div>
+  <div class="kpi"><div class="kpi-head"><span class="kpi-ico"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-building"/></svg></span>Active branches</div><strong data-admin-count>--</strong><small>Academic programmes</small></div>
+  <div class="kpi"><div class="kpi-head"><span class="kpi-ico"><svg class="i"><use href="{{root}}assets/icons/sprite.svg#i-grid"/></svg></span>Active subjects</div><strong data-admin-count>--</strong><small>Across all semesters</small></div>
+</div>
+<div class="admin-grid-wide">
+  <section class="admin-panel" aria-labelledby="growthTitle">
+    <div class="dashboard-panel-heading"><div class="dashboard-panel-title"><div><span class="dashboard-eyebrow">Last 30 days</span><h2 id="growthTitle">Sign-ups and downloads</h2></div></div><div class="range-tabs" id="dashRange" role="group" aria-label="Date range"><button type="button" data-days="7" aria-pressed="false">7d</button><button type="button" data-days="30" aria-pressed="true">30d</button><button type="button" data-days="90" aria-pressed="false">90d</button></div></div>
+    <div id="dashGrowth" aria-live="polite"><div class="skeleton" style="height:240px;border-radius:16px"></div></div>
+    <div class="admin-kpis" id="dashMini" style="margin-top:16px" hidden>
+      <div class="admin-stat"><small>New students</small><strong id="miNew">–</strong></div>
+      <div class="admin-stat"><small>Active students</small><strong id="miActive">–</strong></div>
+      <div class="admin-stat"><small>Upcoming events</small><strong id="miEvents">–</strong></div>
+      <div class="admin-stat"><small>Event sign-ups</small><strong id="miRegs">–</strong></div>
+    </div>
+  </section>
+  <section class="admin-panel" aria-labelledby="topTitle">
+    <div class="dashboard-panel-heading"><div class="dashboard-panel-title"><div><span class="dashboard-eyebrow">Most downloaded</span><h2 id="topTitle">Top resources</h2></div></div></div>
+    <div id="dashTop" class="rank-list" aria-live="polite"><div class="skeleton" style="height:180px;border-radius:16px"></div></div>
+  </section>
+</div>
+<div class="dashboard-content-grid">
+  <section class="admin-panel dashboard-panel">
+    <div class="dashboard-panel-heading"><div class="dashboard-panel-title"><div><span class="dashboard-eyebrow">Content library</span><h2>Recent uploads</h2></div></div><a href="resources.html">View all →</a></div>
+    <div id="recentUploads" class="list-stack" aria-live="polite"></div>
+  </section>
+  <section class="admin-panel dashboard-panel">
+    <div class="dashboard-panel-heading"><div class="dashboard-panel-title"><div><span class="dashboard-eyebrow">Student inbox</span><h2>Material requests <span id="materialRequestCount" class="status-badge status-draft">0 new</span></h2></div></div><button class="secondary-btn dashboard-refresh-button" type="button" id="refreshMaterialRequests">↻ Refresh</button></div>
+    <div id="materialRequests" class="list-stack" aria-live="polite">Loading requests...</div>
+  </section>
+  <section class="admin-panel dashboard-actions-panel">
+    <div class="dashboard-panel-heading"><div class="dashboard-panel-title"><div><span class="dashboard-eyebrow">Quick actions</span><h2>What would you like to do?</h2></div></div></div>
+    <div class="dashboard-action-list">
+      <a href="upload.html"><span class="dashboard-action-icon">↑</span><span><strong>Upload resource</strong><small>Add notes, PYQs or course material</small></span><span class="dashboard-action-arrow">→</span></a>
+      <a href="users.html"><span class="dashboard-action-icon">◎</span><span><strong>Manage students</strong><small>Search, export, activate or deactivate</small></span><span class="dashboard-action-arrow">→</span></a>
+      <a href="events.html" data-admin-roles="admin,content_manager,admin_readonly"><span class="dashboard-action-icon">▣</span><span><strong>Create an event</strong><small>Workshops, hackathons and seminars</small></span><span class="dashboard-action-arrow">→</span></a>
+      <a href="community.html"><span class="dashboard-action-icon">✦</span><span><strong>Moderate community</strong><small>Approve projects, hide posts</small></span><span class="dashboard-action-arrow">→</span></a>
+      <a href="reports.html" data-admin-roles="admin,student_support"><span class="dashboard-action-icon">⚑</span><span><strong>Review resource reports</strong><small>Resolve reported study materials</small></span><span class="dashboard-action-arrow">→</span></a>
+      <a href="notices.html"><span class="dashboard-action-icon">◇</span><span><strong>Publish an announcement</strong><small>Share current academic updates</small></span><span class="dashboard-action-arrow">→</span></a>
+    </div>
+  </section>
+</div>

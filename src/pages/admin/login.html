@@ -1,0 +1,20 @@
+---
+title: Admin sign in
+layout: admin-bare
+body: admin-login-body
+js: admin-auth
+noindex: 1
+---
+<main class="admin-login-card">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><span class="brand-mark">RN</span><div><strong style="font-size:1.1rem">Raisoni Nexus</strong><div class="muted" style="font-size:.78rem;letter-spacing:.12em;font-weight:700">ADMIN WORKSPACE</div></div></div>
+  <h1 style="font-size:1.6rem;margin-bottom:6px">Admin sign in</h1>
+  <p class="muted" style="margin-bottom:20px">Secure access for college administrators. Student accounts cannot sign in here.</p>
+  <form id="adminLoginForm">
+    <div class="form-grid">
+      <div class="full"><label for="adminEmail">Admin email</label><input class="input" id="adminEmail" name="email" type="email" autocomplete="username" required></div>
+      <div class="full"><label for="adminPassword">Password</label><input class="input" id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="full"><button class="primary-btn" type="submit" style="width:100%;min-height:46px">Sign in to dashboard</button></div>
+      <div class="full" style="text-align:center"><a href="#" data-admin-reset>Forgot password?</a> · <a href="../index.html">Student site</a></div>
+    </div>
+  </form>
+</main>

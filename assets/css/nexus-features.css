@@ -1,0 +1,17 @@
+/* feature pages: dashboard, community, projects, events, opportunities, notifications */
+.dash-grid .card{min-width:0}
+.welcome .chip{backdrop-filter:none}
+.post{display:grid;gap:10px}.post-head{display:flex;gap:12px;align-items:center}
+.post-body{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2);margin:0}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.replies{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:12px}
+.reply{display:flex;gap:10px}.reply .bubble{background:var(--surface-2);border-radius:14px;padding:10px 14px;flex:1;min-width:0}
+.reply .bubble p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.proj-card{display:flex;flex-direction:column;gap:12px}.proj-card h3{margin:0}
+.ev-card{display:flex;gap:16px;align-items:flex-start}
+.ev-card .datebox{width:64px;padding:10px 0}.ev-card .datebox b{font-size:1.5rem}
+.meter{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}.meter>i{display:block;height:100%;background:var(--grad-mint)}
+.n-group{margin:22px 0 10px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:800}
+.layout-2{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+@media(max-width:1080px){.layout-2{grid-template-columns:1fr}}
+.badge:empty{display:none}

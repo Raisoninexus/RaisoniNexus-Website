@@ -1,0 +1,34 @@
+---
+title: My dashboard
+description: Your personal Raisoni Nexus dashboard — study planner, daily goals, focus timer, saved resources and updates.
+active: dashboard
+noindex: 1
+css: nexus-features
+js: nx-resources,dashboard
+---
+<div class="container section-tight" style="padding-top:28px">
+  <div class="dash-grid">
+    <section class="card welcome card-pad-lg c-8" id="dWelcome" aria-label="Welcome"><div class="skeleton sk-line" style="width:50%;opacity:.3"></div></section>
+    <section class="card c-4" aria-labelledby="qa"><h3 id="qa">Quick actions</h3><div class="quick">
+      <a href="resources.html"><span class="tile-ico"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg></span>Study Hub</a><a href="pyq.html"><span class="tile-ico blue"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-help"/></svg></span>PYQs</a>
+      <a href="community.html"><span class="tile-ico orange"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-message"/></svg></span>Ask a doubt</a><a href="opportunities.html"><span class="tile-ico mint"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-briefcase"/></svg></span>Opportunities</a></div></section>
+    <div class="c-12 grid g4" id="dStats" aria-label="Your activity"></div>
+    <section class="card c-4" aria-labelledby="pl"><div class="row row-between"><h3 id="pl">Study planner</h3><span class="badge b-gray" id="plCount"></span></div>
+      <form class="row" id="planForm" style="flex-wrap:nowrap;margin:8px 0 6px"><label class="sr-only" for="planTitle">New task</label><input class="input" id="planTitle" placeholder="Add a task…" maxlength="160" required style="flex:1;min-width:0"><label class="sr-only" for="planDue">Due date</label><input class="input" id="planDue" type="date" style="width:132px;flex:none"><button class="btn btn-primary btn-sm" style="flex:none;width:40px;padding:0" aria-label="Add task"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-plus"/></svg></button></form>
+      <div id="planList" aria-live="polite"></div></section>
+    <section class="card c-4" aria-labelledby="gl"><div class="row row-between"><h3 id="gl">Today's goals</h3><span class="badge b-gray" id="glCount"></span></div>
+      <form class="row" id="goalForm" style="flex-wrap:nowrap;margin:8px 0 6px"><label class="sr-only" for="goalTitle">New goal</label><input class="input" id="goalTitle" placeholder="e.g. Finish DLD Unit 2" maxlength="120" required style="flex:1;min-width:0"><button class="btn btn-primary btn-sm" style="flex:none;width:40px;padding:0" aria-label="Add goal"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-plus"/></svg></button></form>
+      <div id="goalList" aria-live="polite"></div><hr class="divider"><h4>Study progress</h4><div id="progress" class="stack" style="--gap:12px"></div></section>
+    <section class="card c-4" aria-labelledby="ft"><h3 id="ft">Focus timer</h3>
+      <div class="tabs" role="group" aria-label="Timer mode" style="margin:0 auto"><button class="tab" data-mode="focus" aria-selected="true">Focus 25</button><button class="tab" data-mode="short" aria-selected="false">Break 5</button><button class="tab" data-mode="long" aria-selected="false">Long 15</button></div>
+      <div class="timer-face" id="tFace" role="timer" aria-live="off">25:00</div>
+      <div class="progress" style="margin-bottom:16px"><i id="tBar" style="width:0"></i></div>
+      <div class="row" style="justify-content:center"><button class="btn btn-primary" id="tStart" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-play"/></svg><span>Start</span></button><button class="btn btn-secondary" id="tReset" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-refresh"/></svg>Reset</button></div>
+      <p class="small center muted" id="tNote" style="margin:12px 0 0"></p></section>
+    <section class="card c-6" aria-labelledby="ra"><div class="row row-between"><h3 id="ra">Recently accessed</h3><a class="small" href="profile.html">History</a></div><div class="list" id="dRecent"></div></section>
+    <section class="card c-6" aria-labelledby="sv"><div class="row row-between"><h3 id="sv">Saved resources</h3><a class="small" href="profile.html#saved">View all</a></div><div class="list" id="dSaved"></div></section>
+    <section class="c-12" aria-labelledby="rc"><div class="section-head" style="margin:12px 0 14px"><div><h3 id="rc" style="margin:0">Recommended for you</h3><p class="small" id="rcNote" style="margin:2px 0 0"></p></div></div><div class="res-grid" id="dRec"></div></section>
+    <section class="card c-6" aria-labelledby="ue"><div class="row row-between"><h3 id="ue">Upcoming events</h3><a class="small" href="events.html">All events</a></div><div class="list" id="dEvents"></div></section>
+    <section class="card c-6" aria-labelledby="an"><div class="row row-between"><h3 id="an">Announcements</h3><a class="small" href="notices.html">All notices</a></div><div class="list" id="dNotices"></div></section>
+  </div>
+</div>

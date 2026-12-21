@@ -1,0 +1,36 @@
+---
+title: Reports
+active: reports
+layout: admin
+body: admin-page-reports
+js: admin,admin-kit
+noindex: 1
+---
+<div class="admin-page-head"><div class="admin-page-heading">
+            <span class="dashboard-eyebrow">COMMUNITY / MODERATION</span>
+            <h1>Resource reports</h1>
+            <p>Review reports submitted for study resources and record the outcome.</p>
+          </div></div>
+<section class="admin-panel admin-reports-panel">
+          <div class="admin-reports-toolbar">
+            <label for="resourceReportStatusFilter">Status</label>
+            <select id="resourceReportStatusFilter" class="select">
+              <option value="open" selected>Open</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="resolved">Resolved</option>
+              <option value="dismissed">Dismissed</option>
+              <option value="all">All reports</option>
+            </select>
+            <span id="resourceReportsRange" role="status" aria-live="polite">Loading reports...</span>
+            <button id="refreshResourceReports" class="secondary-btn" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Resource</th><th>Reason</th><th>Submitted</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="resourceReportsBody"><tr><td colspan="5">Loading reports...</td></tr></tbody>
+            </table>
+          </div>
+          <div id="resourceReportsPagination" class="admin-actions admin-reports-pagination"></div>
+        </section>

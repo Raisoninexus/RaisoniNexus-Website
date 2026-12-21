@@ -1,0 +1,2 @@
+# Migration notes
+`202612200001_nexus_2_features.sql` is additive and idempotent: new nullable/defaulted column (`profiles.is_active DEFAULT TRUE`), new tables with RLS, new functions, new policies. It does not drop, truncate or rewrite existing data. Run it once on staging first. Column-level UPDATE grants on projects/discussions/replies stop students changing moderation fields. Admin analytics (`get_admin_analytics`) checks `can_view_admin_data()` inside the function.

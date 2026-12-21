@@ -1,0 +1,17 @@
+---
+title: Audit log
+active: activity
+layout: admin
+body: admin-page-activity
+js: admin,admin-kit,admin-activity
+noindex: 1
+---
+<div class="admin-page-head">
+  <div class="admin-page-heading"><span class="dashboard-eyebrow">System / Security</span><h1>Audit log</h1><p>Every sensitive admin action is recorded by the database. This list is read-only.</p></div>
+  <div class="admin-page-actions"><button class="secondary-btn" type="button" id="logExport">Export CSV</button></div>
+</div>
+<section class="admin-panel">
+  <div class="admin-toolbar" style="grid-template-columns:2fr 1fr"><input class="input" id="logSearch" type="search" placeholder="Filter by action or resource" aria-label="Filter log"><select class="select" id="logType" aria-label="Filter by resource type"><option value="">All resource types</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Resource</th><th>Details</th></tr></thead><tbody id="logBody"></tbody></table></div>
+  <div class="admin-user-pagination"><span id="logRange"></span><button class="secondary-btn" type="button" id="logMore" hidden>Load more</button></div>
+</section>
