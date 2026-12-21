@@ -140,8 +140,24 @@
     try {
       btn && (btn.disabled = true);
       const d = await R.signedUrl(item.id, 'download');
-      const a = Object.assign(document.createElement('a'), { href: d.url, target: '_blank', rel: 'noopener noreferrer', download: d.fileName || item.fileName || item.title });
-      document.body.appendChild(a); a.click(); a.remove();
+      const fileName = d.fileName || item.fileName || item.title;
+      let blobUrl = '';
+      try {
+        const response = await fetch(d.url, { credentials: 'omit' });
+        if (!response.ok) throw new Error('Download request failed.');
+        const blob = await response.blob();
+        blobUrl = URL.createObjectURL(blob);
+      } catch (fetchError) {
+        console.warn('Blob download unavailable, opening storage URL:', fetchError);
+      }
+      const a = Object.assign(document.createElement('a'), {
+        href: blobUrl || d.url,
+        download: fileName
+      });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       NX.toast('Download started.');
     } catch (e) { e.code === 'auth' ? (NX.toast('Please sign in to download study materials.', 'error'), setTimeout(needLogin, 700)) : NX.toast(e.message, 'error'); }
     finally { btn && (btn.disabled = false); }

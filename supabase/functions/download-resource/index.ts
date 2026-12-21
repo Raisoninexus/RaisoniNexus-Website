@@ -20,7 +20,7 @@ function getBearerToken(request: Request): string | null {
   return authorization.slice('Bearer '.length).trim();
 }
 
-async function getSignedStorageUrl(supabase: SupabaseClient<any>, fileUrl: string) {
+async function getSignedStorageUrl(supabase: SupabaseClient<any>, fileUrl: string, fileName: string, forceDownload: boolean) {
   if (!fileUrl) return null;
 
   let objectPath = fileUrl.trim();
@@ -52,7 +52,9 @@ async function getSignedStorageUrl(supabase: SupabaseClient<any>, fileUrl: strin
 
   if (!objectPath || objectPath.split('/').some((segment) => segment === '.' || segment === '..')) return null;
 
-  const { data, error } = await supabase.storage.from('resources').createSignedUrl(objectPath, 300);
+  const { data, error } = await supabase.storage.from('resources').createSignedUrl(objectPath, 300, {
+    download: forceDownload ? fileName : false
+  });
   if (error || !data?.signedUrl) {
     console.error('Protected resource signed URL could not be created:', error?.message || 'Missing URL');
     return null;
@@ -125,7 +127,12 @@ Deno.serve(async (request: Request) => {
     });
   }
 
-  const downloadUrl = await getSignedStorageUrl(authClient, resource.file_url ?? '');
+  const downloadUrl = await getSignedStorageUrl(
+    authClient,
+    resource.file_url ?? '',
+    resource.file_name || `${resource.title}.${resource.file_type || 'pdf'}`,
+    !isPreview
+  );
   if (!downloadUrl) {
     return new Response(JSON.stringify({ error: 'This study material is not available for download.' }), {
       status: 404,
