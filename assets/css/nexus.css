@@ -318,11 +318,13 @@ table.table{width:100%;border-collapse:collapse;font-size:.9rem}
   :root{--header-h:60px}
   body{padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom))}
   .nx-search{display:none}.brand small{display:none}
+  .college-tag{max-width:100%;height:auto;line-height:1.35;text-align:left;border-radius:14px}
   .hero{padding-top:20px}.hero-cta .btn{flex:1}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip a{min-width:0;padding:14px 12px;border-right:0!important;border-top:1px solid var(--line);align-items:flex-start}
   .strip a:nth-child(-n+2){grid-column:1/-1;align-items:center;border-top:0}
-  .strip a:nth-child(3),.strip a:nth-child(4){align-items:center}
+  .strip a:nth-child(3),.strip a:nth-child(4){align-items:flex-start}
+  .strip a:nth-child(4){min-height:116px}
   .strip a:nth-child(5){grid-column:1/-1;align-items:center}
   .strip strong{overflow-wrap:anywhere}.strip small{display:block;overflow-wrap:anywhere}
   .bento{grid-template-columns:repeat(2,1fr);gap:12px}.span-2,.span-3,.span-4,.span-6{grid-column:span 2}.bento .tile.half{grid-column:span 1}
