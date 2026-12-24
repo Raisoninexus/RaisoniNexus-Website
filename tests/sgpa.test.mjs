@@ -18,7 +18,7 @@ const cases = [
 for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
   for (const [branch, maxMarks, firstSubject] of cases) {
     const p = await openPage(b, { viewport });
-    await p.goto(url + '/community.html');
+    await p.goto(url + '/sgpa.html');
     await p.waitForTimeout(700);
     ok(await p.locator('#sgpaBranch option').count() >= 11, `${branch} branch options available`);
     await p.fill('#studentName', 'Test Student');
@@ -65,7 +65,7 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
 }
 
 const validationPage = await openPage(b, { viewport: { width: 1280, height: 800 } });
-await validationPage.goto(url + '/community.html');
+await validationPage.goto(url + '/sgpa.html');
 await validationPage.waitForTimeout(700);
 await validationPage.click('#calculateSgpa');
 await validationPage.waitForTimeout(100);

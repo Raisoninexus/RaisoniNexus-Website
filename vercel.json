@@ -30,11 +30,15 @@
     },
     {
       "source": "/community",
-      "destination": "/community.html"
+      "destination": "/sgpa.html"
     },
     {
       "source": "/sgpa-predictor",
-      "destination": "/community.html"
+      "destination": "/sgpa.html"
+    },
+    {
+      "source": "/sgpa",
+      "destination": "/sgpa.html"
     },
     {
       "source": "/contact",

@@ -232,7 +232,7 @@
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', async () => {
       try {
-        const registration = await navigator.serviceWorker.register(`${ROOT.startsWith('../') ? '/' : '/'}sw.js?v=20261224`);
+        const registration = await navigator.serviceWorker.register(`${ROOT.startsWith('../') ? '/' : '/'}sw.js?v=20261225`);
         await registration.update();
         if (navigator.serviceWorker.controller) {
           navigator.serviceWorker.addEventListener('controllerchange', () => {
