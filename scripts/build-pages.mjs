@@ -33,8 +33,14 @@ function render(tpl, vars) {
   let out = tpl;
   for (let i = 0; i < 4; i++) out = out.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => { if (!(n in partials)) throw new Error(`Missing partial ${n}`); return partials[n]; });
   out = out.replace(/\{\{cur:([\w-]+)\}\}/g, (_, k) => (vars.active === k ? 'aria-current="page"' : ''));
-  out = out.replace(/\{\{css\}\}/g, list(vars.css).map((c) => `<link rel="stylesheet" href="${vars.root}assets/css/${c}.css">`).join('\n'));
-  out = out.replace(/\{\{js\}\}/g, list(vars.js).map((j) => `<script src="${vars.root}assets/js/${j}.js" defer></script>`).join('\n'));
+  out = out.replace(/\{\{css\}\}/g, list(vars.css).map((c) => {
+    const [name, query] = c.split('?', 2);
+    return `<link rel="stylesheet" href="${vars.root}assets/css/${name}.css${query ? `?${query}` : ''}">`;
+  }).join('\n'));
+  out = out.replace(/\{\{js\}\}/g, list(vars.js).map((j) => {
+    const [name, query] = j.split('?', 2);
+    return `<script src="${vars.root}assets/js/${name}.js${query ? `?${query}` : ''}" defer></script>`;
+  }).join('\n'));
   out = out.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
   return out;
 }

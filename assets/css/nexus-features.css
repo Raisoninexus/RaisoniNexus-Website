@@ -15,3 +15,90 @@
 .layout-2{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
 @media(max-width:1080px){.layout-2{grid-template-columns:1fr}}
 .badge:empty{display:none}
+
+/* SGPA Predictor */
+.sgpa-hero{padding:clamp(36px,5vw,68px) 0 24px;position:relative;overflow:hidden}
+.sgpa-hero::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--purple) 18%,transparent),transparent 68%);pointer-events:none}
+.sgpa-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
+.sgpa-hero h1{margin:8px 0 10px;font-size:clamp(2.4rem,5vw,4.6rem)}
+.sgpa-hero p{font-size:clamp(1.05rem,1.4vw,1.35rem);margin:0}
+.sgpa-disclaimer{display:flex;align-items:flex-start;gap:10px;margin-top:18px;max-width:720px;color:var(--ink-2);font-size:.88rem}
+.sgpa-disclaimer .badge{flex:none}
+.sgpa-hero-card{display:flex;align-items:center;gap:14px;padding:20px;border-radius:24px;box-shadow:var(--shadow)}
+.sgpa-hero-card strong,.sgpa-hero-card span{display:block}
+.sgpa-hero-card span{color:var(--ink-3);font-size:.82rem;margin-top:2px}
+.sgpa-hero-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--grad-brand);color:#fff;box-shadow:0 10px 24px rgba(112,71,235,.25)}
+.sgpa-hero-icon .i{width:28px;height:28px}
+.sgpa-shell{padding-bottom:64px}
+.sgpa-section{margin-bottom:20px;padding:clamp(18px,3vw,32px)}
+.sgpa-section .section-head{margin-bottom:20px}
+.sgpa-details-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.sgpa-details-grid .field{margin:0}
+.sgpa-details-grid .field:nth-child(1),.sgpa-details-grid .field:nth-child(2){grid-column:span 2}
+.sgpa-details-grid .field:nth-child(3),.sgpa-details-grid .field:nth-child(4),.sgpa-details-grid .field:nth-child(5){grid-column:span 2}
+.sgpa-validation{margin:0 0 18px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--danger) 32%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--danger) 7%,var(--surface));color:var(--danger)}
+.sgpa-validation ul{margin:6px 0 0;padding-left:18px;list-style:disc}
+.sgpa-subject-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 10px}
+.sgpa-subject-head h3{margin:0}
+.sgpa-subject-head p{margin:0}
+.sgpa-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.sgpa-table{width:100%;border-collapse:collapse;min-width:980px}
+.sgpa-table th,.sgpa-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sgpa-table th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);background:var(--surface-2);white-space:nowrap}
+.sgpa-table td:first-child{min-width:220px}
+.sgpa-table td strong{display:block;font-size:.88rem}
+.sgpa-table td small{display:block;color:var(--ink-3);font-size:.72rem;margin-top:2px}
+.sgpa-table tr:last-child td{border-bottom:0}
+.sgpa-table .input{height:40px;padding:0 8px;min-width:74px}
+.sgpa-table .select{height:40px;padding:0 30px 0 8px;min-width:112px;font-size:.78rem}
+.sgpa-auto{color:var(--purple);font-variant-numeric:tabular-nums}
+.sgpa-audit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.sgpa-audit-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--line-2);border-radius:14px;color:var(--ink-2);font-size:.82rem}
+.sgpa-audit-item strong{color:var(--ink)}
+.sgpa-audit-item>span:last-child{margin-left:auto}
+.sgpa-audit-none{grid-column:1/-1}
+.sgpa-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sgpa-results{margin-top:28px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--surface),var(--purple-50))}
+.sgpa-result-grid{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:12px}
+.sgpa-score-card,.sgpa-stat-card{min-height:150px;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.sgpa-score-card{background:var(--grad-brand);color:#fff;border:0;box-shadow:0 16px 36px rgba(112,71,235,.22)}
+.sgpa-score-card>span,.sgpa-score-card small{color:rgba(255,255,255,.82)}
+.sgpa-score-card strong{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;color:#fff;margin:8px 0}
+.sgpa-stat-card{background:var(--surface);box-shadow:var(--shadow-sm)}
+.sgpa-stat-card span{color:var(--ink-3);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sgpa-stat-card strong{font-size:1.8rem;margin:8px 0 4px}
+.sgpa-stat-card small{color:var(--ink-3)}
+.sgpa-breakdown-card{margin-top:14px;border-radius:16px;padding:16px}
+.sgpa-breakdown-card h3{margin:0 0 10px}
+.sgpa-breakdown-card .sgpa-table{min-width:760px}
+@media(max-width:1080px){
+  .sgpa-hero-grid{grid-template-columns:1fr 260px}
+  .sgpa-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgpa-details-grid .field:nth-child(n){grid-column:span 1}
+  .sgpa-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .sgpa-hero-grid{grid-template-columns:1fr}
+  .sgpa-hero-card{display:none}
+  .sgpa-details-grid{grid-template-columns:1fr}
+  .sgpa-details-grid .field:nth-child(n){grid-column:1}
+  .sgpa-subject-head{align-items:start;flex-direction:column}
+  .sgpa-audit{grid-template-columns:1fr}
+  .sgpa-audit-item{align-items:flex-start;flex-wrap:wrap}
+  .sgpa-audit-item>span:last-child{margin-left:0;width:100%}
+  .sgpa-actions{display:grid;grid-template-columns:1fr}
+  .sgpa-actions .btn{width:100%}
+  .sgpa-result-grid{grid-template-columns:1fr 1fr}
+  .sgpa-score-card{grid-column:1/-1}
+  .sgpa-table{min-width:0}
+  .sgpa-table thead{display:none}
+  .sgpa-table tbody{display:grid;gap:10px;padding:10px}
+  .sgpa-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px}
+  .sgpa-table td{display:grid;gap:4px;border:0;padding:4px 2px;min-width:0!important}
+  .sgpa-table td:first-child{grid-column:1/-1}
+  .sgpa-table td::before{content:attr(data-label);font-size:.68rem;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .sgpa-table .input,.sgpa-table .select{width:100%;min-width:0}
+  .sgpa-breakdown-card{padding:10px}
+  .sgpa-breakdown-card .sgpa-table{min-width:0}
+  .sgpa-breakdown-card tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

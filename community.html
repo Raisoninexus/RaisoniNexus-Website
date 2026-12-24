@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Community | Raisoni Nexus</title>
-<meta name="description" content="Ask doubts, learn with peers and share what is happening on campus.">
+<title>SGPA Predictor | Raisoni Nexus</title>
+<meta name="description" content="Estimate your semester SGPA with a credit-weighted calculator.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#7047EB">
-<meta property="og:title" content="Community | Raisoni Nexus"><meta property="og:description" content="Ask doubts, learn with peers and share what is happening on campus."><meta property="og:type" content="website"><meta property="og:site_name" content="Raisoni Nexus">
+<meta property="og:title" content="SGPA Predictor | Raisoni Nexus"><meta property="og:description" content="Estimate your semester SGPA with a credit-weighted calculator."><meta property="og:type" content="website"><meta property="og:site_name" content="Raisoni Nexus">
 <meta property="og:image" content="https://raisoninexus-website.vercel.app/assets/icons/raisoni-nexus-logo.png?v=20261221">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://raisoninexus-website.vercel.app/assets/icons/raisoni-nexus-logo.png?v=20261221">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/raisoni-nexus-logo.png?v=20261221" type="image/png">
+<link rel="icon" href="favicon-32x32.png?v=20261221" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-48x48.png?v=20261221" sizes="48x48" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261221">
 <link rel="apple-touch-icon" href="assets/icons/raisoni-nexus-logo.png?v=20261221">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <script src="assets/js/theme-init.js"></script>
-<link rel="stylesheet" href="assets/css/nexus.css?v=20261221">
-<link rel="stylesheet" href="assets/css/nexus-features.css">
+<link rel="stylesheet" href="assets/css/nexus.css?v=20261224">
+<link rel="stylesheet" href="assets/css/nexus-features.css?v=20261224">
+<link rel="stylesheet" href="assets/css/nexus-pages.css?v=20261224">
 
 </head>
 <body class="" data-page="community.html">
@@ -29,7 +32,7 @@
     <nav class="nx-nav" aria-label="Primary">
       <a href="index.html" >Home</a>
       <a href="resources.html" >Study Hub</a>
-      <a href="community.html" aria-current="page">Community</a>
+      <a href="community.html" aria-current="page">SGPA Predictor</a>
       <a href="projects.html" >Projects</a>
       <a href="opportunities.html" >Opportunities</a>
       <a href="events.html" >Events</a>
@@ -52,7 +55,7 @@
     <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
     <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-grid"/></svg>My dashboard</a>
     <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study Hub</a>
-    <a href="community.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+    <a href="community.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calculator"/></svg>SGPA Predictor</a>
     <a href="projects.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-folder"/></svg>Projects</a>
     <a href="opportunities.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-briefcase"/></svg>Opportunities</a>
     <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
@@ -65,8 +68,76 @@
 </div>
 
 <main id="main" tabindex="-1">
-<div class="page-head"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>/<span aria-current="page">Community</span></nav><div class="row row-between" style="align-items:end"><div><h1>Community</h1><p>Ask doubts, learn with peers and share what is happening on campus.</p></div><div id="headAction"></div></div></div></div>
-<div class="container section-tight"><div class="layout-2"><div><div class="scroll-x" id="cats" style="margin-bottom:16px" aria-label="Category"></div><div id="composer" style="margin-bottom:16px"></div><div class="stack" style="--gap:14px" id="list"></div><div class="pager"><button class="btn btn-secondary" id="more" hidden type="button">Load more</button></div></div><aside class="stack" style="--gap:16px"><div class="card card-tint"><h3>Community guidelines</h3><ul class="small" style="list-style:disc;padding-left:1.2em;color:var(--ink-2)"><li>Be kind and respectful.</li><li>Search before asking — the answer may exist in the <a href="resources.html">Study Hub</a>.</li><li>No spam, personal data or exam leaks.</li><li>Admins can hide content that breaks these rules.</li></ul></div><div class="card"><h3>Explore more</h3><div class="list"><a class="list-item" href="projects.html"><span class="tile-ico pink"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-folder"/></svg></span><div class="grow"><strong>Project showcase</strong></div></a><a class="list-item" href="events.html"><span class="tile-ico orange"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg></span><div class="grow"><strong>Campus events</strong></div></a></div></div></aside></div></div>
+<section class="sgpa-hero">
+  <div class="container sgpa-hero-grid">
+    <div>
+      <span class="eyebrow">Academic planning</span>
+      <h1>SGPA <span class="text-grad">Predictor</span></h1>
+      <p>Predict Your Performance. Plan Your Success.</p>
+      <div class="sgpa-disclaimer"><span class="badge b-orange">Estimation only</span><span>Subject totals are credit-weighted using a configurable provisional 10-point scale. This is not an official university result.</span></div>
+    </div>
+    <div class="sgpa-hero-card card-glass" aria-hidden="true">
+      <div class="sgpa-hero-icon"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-graduation"/></svg></div>
+      <div><strong>Credit-weighted</strong><span>Branch-wise subjects and credits</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container sgpa-shell" id="sgpa-predictor">
+  <form id="sgpaForm" novalidate>
+    <section class="card sgpa-section" aria-labelledby="studentDetailsHeading">
+      <div class="section-head"><div><span class="eyebrow">Step 1</span><h2 id="studentDetailsHeading">Student details</h2></div></div>
+      <div class="sgpa-details-grid">
+        <div class="field"><label class="label" for="studentName">Student name *</label><input class="input" id="studentName" name="studentName" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label class="label" for="studentEnrollment">Enrollment number <span class="muted">(optional)</span></label><input class="input" id="studentEnrollment" name="studentEnrollment" maxlength="30"></div>
+        <div class="field"><label class="label" for="sgpaBranch">Branch *</label><select class="select" id="sgpaBranch" name="branch" required><option value="">Select your branch</option></select></div>
+        <div class="field"><label class="label" for="sgpaSemester">Semester *</label><select class="select" id="sgpaSemester" name="semester" required><option value="">Select semester</option></select></div>
+        <div class="field"><label class="label" for="academicYear">Academic year</label><input class="input" id="academicYear" name="academicYear" placeholder="2025-26" maxlength="20"></div>
+      </div>
+    </section>
+
+    <section class="card sgpa-section" aria-labelledby="marksEntryHeading">
+      <div class="section-head"><div><span class="eyebrow">Step 2</span><h2 id="marksEntryHeading">Marks entry</h2></div><span class="badge b-blue" id="creditSummary">20 total credits</span></div>
+      <div id="validationSummary" class="sgpa-validation" role="alert" hidden></div>
+
+      <div class="sgpa-subject-head">
+        <h3>Theory subjects</h3>
+        <p class="small muted">TAE: 10 each · CAE: 20 each · ESE: 60 · Maximum: 100</p>
+      </div>
+      <div class="sgpa-table-wrap"><table class="sgpa-table" id="theorySubjectsTable"><thead><tr><th>Subject</th><th>TAE-1</th><th>TAE-2</th><th>CAE-1</th><th>CAE-2</th><th>Avg CAE</th><th>Internal</th><th>Expected ESE</th><th>Total</th><th>Credit</th><th>Status</th></tr></thead><tbody id="theorySubjects"></tbody></table></div>
+
+      <div class="sgpa-subject-head">
+        <h3>Practical subjects</h3>
+        <p class="small muted">Enter the earned marks out of the displayed maximum.</p>
+      </div>
+      <div class="sgpa-table-wrap"><table class="sgpa-table" id="practicalSubjectsTable"><thead><tr><th>Subject</th><th>Marks obtained</th><th>Maximum</th><th>Percentage</th><th>Credit</th><th>Status</th></tr></thead><tbody id="practicalSubjects"></tbody></table></div>
+
+      <div class="sgpa-audit" id="auditSubjects"></div>
+      <div class="sgpa-actions">
+        <button class="btn btn-primary" id="calculateSgpa" type="submit"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chart"/></svg><span>Calculate SGPA</span></button>
+        <button class="btn btn-secondary" id="resetSgpa" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-refresh"/></svg><span>Reset all</span></button>
+      </div>
+    </section>
+  </form>
+
+  <section class="sgpa-results" id="sgpaResult" aria-labelledby="resultHeading" hidden>
+    <div class="section-head"><div><span class="eyebrow">Result dashboard</span><h2 id="resultHeading">Estimated SGPA</h2></div><span class="badge b-orange">Not an official result</span></div>
+    <div class="sgpa-result-grid">
+      <article class="sgpa-score-card"><span>Estimated SGPA</span><strong id="resultSgpa">0.00</strong><small id="resultStatus">Performance status</small></article>
+      <article class="sgpa-stat-card"><span>Total marks</span><strong id="resultTotalMarks">0</strong><small id="resultMaxMarks">out of 0</small></article>
+      <article class="sgpa-stat-card"><span>Percentage</span><strong id="resultPercentage">0.00%</strong><small>Across graded subjects</small></article>
+      <article class="sgpa-stat-card"><span>Total credits</span><strong id="resultCredits">20</strong><small>Credit-weighted</small></article>
+    </div>
+    <div class="card sgpa-table-wrap sgpa-breakdown-card">
+      <h3>Subject-wise breakdown</h3>
+      <table class="sgpa-table"><thead><tr><th>Subject</th><th>Code</th><th>Total marks</th><th>Maximum</th><th>Credits</th><th>Grade</th><th>Grade point</th></tr></thead><tbody id="subjectBreakdown"></tbody></table>
+    </div>
+    <div class="sgpa-actions">
+      <button class="btn btn-secondary" id="editMarks" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-edit"/></svg><span>Edit marks</span></button>
+      <button class="btn btn-primary" id="downloadPdf" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-download"/></svg><span>Download PDF report</span></button>
+    </div>
+  </section>
+</div>
 </main>
 <footer class="nx-footer">
   <div class="container">
@@ -77,7 +148,7 @@
         <div class="socials"><a href="https://www.instagram.com/raisoninexus/" target="_blank" rel="noopener noreferrer" aria-label="Raisoni Nexus on Instagram"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-instagram"/></svg></a><a href="mailto:contact@raisoninexus.in" aria-label="Email Raisoni Nexus"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></a></div>
       </div>
       <div><h4>Platform</h4><ul>
-        <li><a href="resources.html">Study Hub</a></li><li><a href="community.html">Community</a></li><li><a href="projects.html">Projects</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="events.html">Events</a></li></ul></div>
+        <li><a href="resources.html">Study Hub</a></li><li><a href="community.html">SGPA Predictor</a></li><li><a href="projects.html">Projects</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="events.html">Events</a></li></ul></div>
       <div><h4>Study materials</h4><ul>
         <li><a href="notes.html">Notes</a></li><li><a href="pyq.html">PYQs</a></li><li><a href="question-bank.html">Question banks</a></li><li><a href="lab-manuals.html">Lab manuals</a></li><li><a href="branches.html">Browse by branch</a></li></ul></div>
       <div><h4>Support</h4><ul>
@@ -90,7 +161,7 @@
 <nav class="bottom-nav" aria-label="Mobile">
   <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
   <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study</a>
-  <a href="community.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+  <a href="community.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calculator"/></svg>SGPA</a>
   <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
   <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-user"/></svg>Me</a>
 </nav>
@@ -98,8 +169,9 @@
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="assets/js/supabase-config.js" defer></script>
-<script src="assets/js/nx.js" defer></script>
-<script src="assets/js/community.js" defer></script>
+<script src="assets/js/nx.js?v=20261224" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="assets/js/community.js?v=20261224" defer></script>
 
 </body>
 </html>

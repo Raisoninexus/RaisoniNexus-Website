@@ -12,12 +12,14 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://raisoninexus-website.vercel.app/assets/icons/raisoni-nexus-logo.png?v=20261221">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/raisoni-nexus-logo.png?v=20261221" type="image/png">
+<link rel="icon" href="favicon-32x32.png?v=20261221" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-48x48.png?v=20261221" sizes="48x48" type="image/png">
+<link rel="shortcut icon" href="favicon.ico?v=20261221">
 <link rel="apple-touch-icon" href="assets/icons/raisoni-nexus-logo.png?v=20261221">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <script src="assets/js/theme-init.js"></script>
-<link rel="stylesheet" href="assets/css/nexus.css?v=20261221">
+<link rel="stylesheet" href="assets/css/nexus.css?v=20261224">
 <link rel="stylesheet" href="assets/css/nexus-pages.css">
 
 </head>
@@ -29,7 +31,7 @@
     <nav class="nx-nav" aria-label="Primary">
       <a href="index.html" >Home</a>
       <a href="resources.html" >Study Hub</a>
-      <a href="community.html" >Community</a>
+      <a href="community.html" >SGPA Predictor</a>
       <a href="projects.html" >Projects</a>
       <a href="opportunities.html" >Opportunities</a>
       <a href="events.html" >Events</a>
@@ -52,7 +54,7 @@
     <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
     <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-grid"/></svg>My dashboard</a>
     <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study Hub</a>
-    <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+    <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calculator"/></svg>SGPA Predictor</a>
     <a href="projects.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-folder"/></svg>Projects</a>
     <a href="opportunities.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-briefcase"/></svg>Opportunities</a>
     <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
@@ -84,7 +86,7 @@
         <div class="socials"><a href="https://www.instagram.com/raisoninexus/" target="_blank" rel="noopener noreferrer" aria-label="Raisoni Nexus on Instagram"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-instagram"/></svg></a><a href="mailto:contact@raisoninexus.in" aria-label="Email Raisoni Nexus"><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></a></div>
       </div>
       <div><h4>Platform</h4><ul>
-        <li><a href="resources.html">Study Hub</a></li><li><a href="community.html">Community</a></li><li><a href="projects.html">Projects</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="events.html">Events</a></li></ul></div>
+        <li><a href="resources.html">Study Hub</a></li><li><a href="community.html">SGPA Predictor</a></li><li><a href="projects.html">Projects</a></li><li><a href="opportunities.html">Opportunities</a></li><li><a href="events.html">Events</a></li></ul></div>
       <div><h4>Study materials</h4><ul>
         <li><a href="notes.html">Notes</a></li><li><a href="pyq.html">PYQs</a></li><li><a href="question-bank.html">Question banks</a></li><li><a href="lab-manuals.html">Lab manuals</a></li><li><a href="branches.html">Browse by branch</a></li></ul></div>
       <div><h4>Support</h4><ul>
@@ -97,7 +99,7 @@
 <nav class="bottom-nav" aria-label="Mobile">
   <a href="index.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home"/></svg>Home</a>
   <a href="resources.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-book-open"/></svg>Study</a>
-  <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-users"/></svg>Community</a>
+  <a href="community.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calculator"/></svg>SGPA</a>
   <a href="events.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-calendar"/></svg>Events</a>
   <a href="dashboard.html" ><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-user"/></svg>Me</a>
 </nav>
@@ -105,7 +107,8 @@
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="assets/js/supabase-config.js" defer></script>
-<script src="assets/js/nx.js" defer></script>
+<script src="assets/js/nx.js?v=20261224" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
 </body>
 </html>

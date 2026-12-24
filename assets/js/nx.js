@@ -230,6 +230,19 @@
     if (!NX.configured) console.warn('Supabase is not configured; data features are disabled.');
   });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register(`${ROOT.startsWith('../') ? '/' : '/'}sw.js`).catch(() => {}));
+    window.addEventListener('load', async () => {
+      try {
+        const registration = await navigator.serviceWorker.register(`${ROOT.startsWith('../') ? '/' : '/'}sw.js?v=20261224`);
+        await registration.update();
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!sessionStorage.getItem('nx-sw-refreshed')) {
+              sessionStorage.setItem('nx-sw-refreshed', '1');
+              location.reload();
+            }
+          });
+        }
+      } catch (_) { /* service workers are optional */ }
+    });
   }
 })();

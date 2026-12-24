@@ -7,7 +7,7 @@
     "build:config": "node scripts/generate-config.mjs",
     "build": "node -e \"console.log('Static site: no build step')\"",
     "check": "node scripts/test-static.mjs",
-    "test": "node scripts/test-static.mjs && node tests/study.test.mjs && node tests/pages.test.mjs && node tests/features.test.mjs && node tests/features2.test.mjs && node tests/admin.test.mjs"
+    "test": "node scripts/test-static.mjs && node tests/study.test.mjs && node tests/pages.test.mjs && node tests/features.test.mjs && node tests/features2.test.mjs && node tests/admin.test.mjs && node tests/sgpa.test.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.1"
